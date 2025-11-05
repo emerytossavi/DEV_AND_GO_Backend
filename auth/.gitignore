@@ -1,0 +1,10 @@
+/test/*
+*/__pycache__/*
+/__pycache__/*
+*copy.*
+users.db
+users_db
+Support/*
+
+*venv
+.env
