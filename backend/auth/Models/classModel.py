@@ -1,13 +1,13 @@
 import sqlite3
-from Config.db import get_db_connection
+from Config.db import get_db
 
 
-class Model:
+class ClassModel:
     table = None
     primary_key = "id"
 
     def __init__(self, **kwargs):
-        self.db = get_db_connection()
+        self.db = get_db()
         self.conn = self.db
         self.conn.row_factory = sqlite3.Row
         for key, value in kwargs.items():

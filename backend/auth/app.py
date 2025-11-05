@@ -10,10 +10,16 @@ from Controllers.usersController import (
     register_oauth_user,
 )
 
+from Controllers.dashboardController import dashboard_bp
+from Controllers.servicesController import service_bp
+
 load_dotenv()
 
 app = Flask(__name__)
 db.init_app(app)
+
+app.register_blueprint(dashboard_bp)
+app.register_blueprint(service_bp)
 
 # Configuration via .env
 app.config.from_mapping(
