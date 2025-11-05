@@ -1,7 +1,6 @@
-import re, uuid
+import re, uuid, os, jwt
 from datetime import datetime, timedelta
 from flask import request
-import jwt, os
 from werkzeug.security import generate_password_hash, check_password_hash
 from Models.model import Model
 from Utils.Mailer import send_verification_email
@@ -13,6 +12,7 @@ JWT_SECRET = os.getenv("JWT_SECRET")
 JWT_EXPIRATION_HOURS = int(os.getenv("JWT_EXPIRATION_HOURS", 2))
 
 
+# VALIDATION
 def validate_user_input(username, email, password):
     errors = []
 
@@ -32,6 +32,7 @@ def validate_user_input(username, email, password):
     return errors
 
 
+# ENREGISTREMENT MANUEL
 def register_user(db_module):
     username = request.form["username"]
     email = request.form["email"]
@@ -78,6 +79,7 @@ def register_user(db_module):
     return {"id": user["id"], "email": user["email"], "username": user["username"]}
 
 
+# VÉRIFICATION EMAIL
 def verify_email_controller(db_module, token):
     token_model = Model(db_module, "tokens")
     token_data = token_model.find_one(
@@ -111,15 +113,16 @@ def verify_email_controller(db_module, token):
     return {"message": "Email vérifié avec succès"}
 
 
+# CONNEXION MANUELLE
 def login_user(db_module):
-    username = request.form["username"]
+    email = request.form["email"]
     password = request.form["password"]
 
     user_model = Model(db_module, "users")
-    user = user_model.find_one("username = ?", (username,))
+    user = user_model.find_one("email = ?", (email,))
 
-    if not user:
-        return {"error": "Nom d'utilisateur ou mot de passe incorrect"}
+    if not user or not user["password"]:
+        return {"error": "Email ou mot de passe incorrect"}
 
     if not user["email_verified"]:
         return {
@@ -127,7 +130,7 @@ def login_user(db_module):
         }
 
     if not check_password_hash(user["password"], password):
-        return {"error": "Nom d'utilisateur ou mot de passe incorrect"}
+        return {"error": "Email ou mot de passe incorrect"}
 
     data = {
         "user_id": user["id"],
@@ -156,35 +159,35 @@ def login_user(db_module):
     }
 
 
-def register_oauth_user(db_module):
-    data = request.get_json()
-
-    nom = data.get("nom")
-    prenom = data.get("prenom")
+# ENREGISTREMENT OAUTH GOOGLE
+def register_oauth_user(db_module, data):
     email = data.get("email")
+    oauth_provider = data.get("oauth_provider")
+    oauth_id = data.get("oauth_id")
     access_token = data.get("access_token")
 
-    if not all([nom, prenom, email, access_token]):
+    if not all([email, oauth_provider, oauth_id, access_token]):
         return {"error": "Données incomplètes"}, 400
 
-    user_model = Model(db_module, "oauth_users")
+    user_model = Model(db_module, "users")
     existing_user = user_model.find_one("email = ?", (email,))
     if existing_user:
         return {
             "message": "Utilisateur déjà enregistré",
             "user": {
                 "id": existing_user["id"],
-                "nom": existing_user["nom"],
-                "prenom": existing_user["prenom"],
                 "email": existing_user["email"],
+                "oauth_provider": existing_user["oauth_provider"],
             },
         }
 
     user_data = {
-        "nom": nom,
-        "prenom": prenom,
+        "username": email,
         "email": email,
-        "access_token": access_token,
+        "password": None,
+        "email_verified": 1,
+        "oauth_provider": oauth_provider,
+        "oauth_id": oauth_id,
         "created_at": datetime.utcnow(),
     }
 
@@ -195,8 +198,7 @@ def register_oauth_user(db_module):
         "message": "Utilisateur OAuth enregistré avec succès",
         "user": {
             "id": user["id"],
-            "nom": user["nom"],
-            "prenom": user["prenom"],
             "email": user["email"],
+            "oauth_provider": user["oauth_provider"],
         },
     }

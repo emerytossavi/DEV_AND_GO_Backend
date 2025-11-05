@@ -42,14 +42,14 @@ CREATE TABLE IF NOT EXISTS tokens (
     FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
 );
 
-CREATE TABLE oauth_users (
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
-    nom TEXT NOT NULL,
-    prenom TEXT NOT NULL,
-    email TEXT NOT NULL UNIQUE,
-    access_token TEXT NOT NULL,
-    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-);
+-- CREATE TABLE oauth_users (
+--     id INTEGER PRIMARY KEY AUTOINCREMENT,
+--     nom TEXT NOT NULL,
+--     prenom TEXT NOT NULL,
+--     email TEXT NOT NULL UNIQUE,
+--     access_token TEXT NOT NULL,
+--     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+-- );
 
 
 
