@@ -37,7 +37,6 @@ google = oauth.register(
     client_kwargs={"scope": "openid email profile"},
 )
 
-
 # Routes
 @app.route("/")
 def home():
@@ -69,7 +68,6 @@ def login():
         if "error" in user:
             return jsonify({"message": user["error"]}), 401
 
-        # Stockage dans la session
         session["userId"] = user["user"]["id"]
         session["email"] = user["user"]["email"]
         session["token"] = user.get("token")
@@ -114,12 +112,7 @@ def authorized_google():
         user_info = token.get("userinfo")
 
         if not user_info:
-            return (
-                jsonify(
-                    {"error": "Impossible de récupérer les informations utilisateur"}
-                ),
-                400,
-            )
+            return jsonify({"error": "Impossible de récupérer les informations utilisateur"}), 400
 
         oauth_data = {
             "email": user_info["email"],
@@ -132,7 +125,6 @@ def authorized_google():
         if "error" in result:
             return jsonify(result), 400
 
-        # Stockage dans la session
         session["userId"] = result["user"]["id"]
         session["username"] = result["user"].get("username", result["user"]["email"])
         session["email"] = result["user"]["email"]

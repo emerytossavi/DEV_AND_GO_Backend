@@ -172,30 +172,41 @@ def register_oauth_user(db_module, data):
     user_model = Model(db_module, "users")
     existing_user = user_model.find_one("email = ?", (email,))
     if existing_user:
-        return {
-            "message": "Utilisateur déjà enregistré",
-            "user": {
-                "id": existing_user["id"],
-                "email": existing_user["email"],
-                "oauth_provider": existing_user["oauth_provider"],
-            },
+        user_id = existing_user["id"]
+    else:
+        user_data = {
+            "username": email,
+            "email": email,
+            "password": None,
+            "email_verified": 1,
+            "oauth_provider": oauth_provider,
+            "oauth_id": oauth_id,
+            "created_at": datetime.utcnow(),
         }
+        user_id = user_model.create(user_data)
 
-    user_data = {
-        "username": email,
-        "email": email,
-        "password": None,
-        "email_verified": 1,
-        "oauth_provider": oauth_provider,
-        "oauth_id": oauth_id,
-        "created_at": datetime.utcnow(),
-    }
-
-    user_id = user_model.create(user_data)
     user = user_model.read(user_id)
+
+    data = {
+        "user_id": user["id"],
+        "exp": datetime.utcnow() + timedelta(hours=JWT_EXPIRATION_HOURS),
+    }
+    jwt_token = jwt.encode(data, JWT_SECRET, algorithm="HS256")
+
+    expires_at = datetime.utcnow() + timedelta(hours=JWT_EXPIRATION_HOURS)
+    token_model = Model(db_module, "tokens")
+    token_model.create(
+        {
+            "user_id": user["id"],
+            "token": jwt_token,
+            "type": "access",
+            "expires_at": expires_at,
+        }
+    )
 
     return {
         "message": "Utilisateur OAuth enregistré avec succès",
+        "token": jwt_token,
         "user": {
             "id": user["id"],
             "email": user["email"],
