@@ -6,3 +6,4 @@ users.db
 Support/*
 
 *venv
+.env
