@@ -3,6 +3,7 @@
 /__pycache__/*
 *copy.*
 users.db
+users_db
 Support/*
 
 *venv
