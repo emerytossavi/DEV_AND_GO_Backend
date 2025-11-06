@@ -1,24 +1,12 @@
-DROP TABLE IF EXISTS users;
-DROP TABLE IF EXISTS tokens;
-DROP TABLE IF EXISTS oauth_users;
+-- DROP TABLE IF EXISTS users;
+-- DROP TABLE IF EXISTS tokens;
+-- DROP TABLE IF EXISTS oauth_users;
 
 
--- Active les clés étrangères (à faire à chaque ouverture de connexion SQLite)
 PRAGMA foreign_keys = ON;
 
--- CREATE TABLE IF NOT EXISTS users (
---     id INTEGER PRIMARY KEY AUTOINCREMENT,
---     username TEXT NOT NULL UNIQUE,
---     email TEXT NOT NULL UNIQUE,
---     password TEXT NOT NULL,
---     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
--- );
 
-
--- ==============================
--- USERS
--- ==============================
-CREATE TABLE users (
+CREATE TABLE IF NOT EXISTS users (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
   username TEXT UNIQUE NOT NULL,
   email TEXT UNIQUE NOT NULL,
@@ -42,16 +30,6 @@ CREATE TABLE IF NOT EXISTS tokens (
     FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
 );
 
--- CREATE TABLE oauth_users (
---     id INTEGER PRIMARY KEY AUTOINCREMENT,
---     nom TEXT NOT NULL,
---     prenom TEXT NOT NULL,
---     email TEXT NOT NULL UNIQUE,
---     access_token TEXT NOT NULL,
---     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
--- );
-
-
 
 
 CREATE TRIGGER update_users_timestamp
@@ -61,9 +39,7 @@ BEGIN
   UPDATE users SET updated_at = CURRENT_TIMESTAMP WHERE id = OLD.id;
 END;
 
--- ==============================
--- SERVICES
--- ==============================
+
 CREATE TABLE services (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
   name TEXT UNIQUE NOT NULL,
@@ -74,10 +50,8 @@ CREATE TABLE services (
   created_at DATETIME DEFAULT CURRENT_TIMESTAMP
 );
 
--- ==============================
--- USER_SERVICES
--- ==============================
-CREATE TABLE user_services (
+
+CREATE TABLE IF NOT EXISTS user_services (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
   user_id INTEGER NOT NULL,
   service_id INTEGER NOT NULL,
@@ -89,10 +63,8 @@ CREATE TABLE user_services (
   FOREIGN KEY (service_id) REFERENCES services(id) ON DELETE CASCADE
 );
 
--- ==============================
--- WIDGETS
--- ==============================
-CREATE TABLE widgets (
+
+CREATE TABLE IF NOT EXISTS widgets (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
   service_id INTEGER NOT NULL,
   name TEXT NOT NULL,
@@ -103,10 +75,8 @@ CREATE TABLE widgets (
   FOREIGN KEY (service_id) REFERENCES services(id) ON DELETE CASCADE
 );
 
--- ==============================
--- WIDGET_PARAMS
--- ==============================
-CREATE TABLE widget_params (
+
+CREATE TABLE IF NOT EXISTS widget_params (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
   widget_id INTEGER NOT NULL,
   param_name TEXT NOT NULL,
@@ -115,10 +85,8 @@ CREATE TABLE widget_params (
   FOREIGN KEY (widget_id) REFERENCES widgets(id) ON DELETE CASCADE
 );
 
--- ==============================
--- DASHBOARD_WIDGETS
--- ==============================
-CREATE TABLE dashboard_widgets (
+
+CREATE TABLE IF NOT EXISTS dashboard_widgets (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
   user_id INTEGER NOT NULL,
   widget_id INTEGER NOT NULL,
@@ -132,11 +100,58 @@ CREATE TABLE dashboard_widgets (
   FOREIGN KEY (widget_id) REFERENCES widgets(id) ON DELETE CASCADE
 );
 
--- ==============================
--- ADMIN_SETTINGS
--- ==============================
-CREATE TABLE admin_settings (
+
+CREATE TABLE IF NOT admin_settings (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
   key TEXT UNIQUE NOT NULL,
   value JSON
 );
+
+
+-- For services
+INSERT INTO services (name, display_name, description, requires_auth, base_api_url, created_at)
+VALUES
+('weather', 'Weather', 'Provides public weather data using OpenWeather API', 0, 'https://api.openweathermap.org/data/2.5', CURRENT_TIMESTAMP),
+('reddit', 'Reddit', 'Fetches posts and discussions from public Reddit communities', 0, 'https://www.reddit.com', CURRENT_TIMESTAMP),
+('youtube', 'YouTube', 'Displays private and public YouTube data using OAuth2', 1, 'https://www.googleapis.com/youtube/v3', CURRENT_TIMESTAMP),
+('linkedin', 'LinkedIn', 'Shows profile and company data through OAuth2', 1, 'https://api.linkedin.com/v2', CURRENT_TIMESTAMP),
+('crypto', 'Crypto', "Displays crypto's evolution", 0, 'https://data-api.coindesk.com/index/cc/v1/latest/tick', CURRENT_TIMESTAMP);
+('search', 'Google Search', "Google Search", 0, 'const url = `https://www.googleapis.com/customsearch/v1', CURRENT_TIMESTAMP);
+
+-- For widgets
+INSERT INTO widgets (service_id, name, display_name, description, refresh_default, created_at)
+VALUES
+(1, 'city_temperature', 'City Temperature', 'Displays the current temperature of a given city', 600, CURRENT_TIMESTAMP),
+(1, 'city_forecast', 'City Forecast', 'Shows a 5-day weather forecast for a given city', 600, CURRENT_TIMESTAMP),
+(2, 'subreddit_latest', 'Subreddit Latest Posts', 'Lists the most recent posts from a subreddit', 600, CURRENT_TIMESTAMP),
+(2, 'subreddit_top', 'Subreddit Top Posts', 'Lists top-rated posts from a subreddit', 600, CURRENT_TIMESTAMP),
+(3, 'channel_info', 'Channel Info', 'Displays statistics and info for a YouTube channel', 600, CURRENT_TIMESTAMP),
+(3, 'video_comments', 'Video Comments', 'Shows the latest comments from a specific YouTube video', 600, CURRENT_TIMESTAMP),
+(4, 'profile_summary', 'Profile Summary', 'Displays user profile details (headline, name, location)', 600, CURRENT_TIMESTAMP),
+(4, 'company_updates', 'Company Updates', 'Displays recent posts from a specific LinkedIn company page', 600, CURRENT_TIMESTAMP),
+(5, 'local_time', 'Local Time', 'Displays the current time for a selected timezone', 600, CURRENT_TIMESTAMP),
+(5, 'countdown', 'Countdown Timer', 'Displays a countdown timer to a target date/time', 600, CURRENT_TIMESTAMP);
+
+-- widgets parameters
+INSERT INTO widget_params (widget_id, param_name, param_type, is_required)
+VALUES
+(1, 'city', 'string', 1),
+(1, 'units', 'string', 0),
+(2, 'city', 'string', 1),
+(2, 'units', 'string', 0),
+
+(3, 'subreddit', 'string', 1),
+(3, 'limit', 'integer', 0),
+(4, 'subreddit', 'string', 1),
+(4, 'limit', 'integer', 0),
+
+(5, 'channel_id', 'string', 1),
+
+(6, 'video_id', 'string', 1),
+(6, 'limit', 'integer', 0),
+
+(7, 'company_id', 'string', 1),
+
+(8, 'timezone', 'string', 1),
+(9, 'target', 'string', 1);
+
