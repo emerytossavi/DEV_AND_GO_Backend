@@ -1278,7 +1278,6 @@
   font-style: italic;
 }
 
-/* RESPONSIVENESS */
 @media (min-width: 640px) {
   .search-form {
       flex-direction: row;
@@ -1294,4 +1293,105 @@
   .header-title {
       font-size: 2.25rem;
   }
+}
+
+
+/* Météo Page */
+
+.weather-container {
+  display: flex;
+  min-height: 100vh;
+}
+
+.weather-content {
+  flex-grow: 1;
+  padding: 20px;
+  background-color: #f4f7f9;
+}
+
+.weather-box {
+  max-width: 500px;
+  margin: 40px auto;
+  padding: 30px;
+  background-color: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.weather-form {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 25px;
+}
+
+.weather-form input[type="text"] {
+  flex-grow: 1;
+  padding: 12px 15px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 16px;
+  transition: border-color 0.3s;
+}
+
+.weather-form input[type="text"]:focus {
+  border-color: #007bff;
+  outline: none;
+}
+
+.weather-button {
+  padding: 12px 20px;
+  background-color: #007bff;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 16px;
+  transition: background-color 0.3s;
+}
+
+.weather-button:hover:not(:disabled) {
+  background-color: #0056b3;
+}
+
+.weather-button:disabled {
+  background-color: #a0c9e6;
+  cursor: not-allowed;
+}
+
+.weather-result-box {
+  margin-top: 30px;
+  padding-top: 20px;
+  border-top: 1px solid #eee;
+}
+
+.weather-result-box h3 {
+  color: #333;
+  margin-top: 0;
+  border-bottom: 2px solid #007bff;
+  display: inline-block;
+  padding-bottom: 5px;
+}
+
+.weather-result-box p {
+  line-height: 1.6;
+  margin: 8px 0;
+  color: #555;
+}
+
+.weather-error {
+  color: #dc3545;
+  font-weight: bold;
+  background-color: #f8d7da;
+  padding: 10px;
+  border-radius: 8px;
+}
+
+.weather-loading {
+  color: #007bff;
+  font-style: italic;
+}
+
+.weather-icon {
+  vertical-align: middle;
+  margin-left: 5px;
 }
