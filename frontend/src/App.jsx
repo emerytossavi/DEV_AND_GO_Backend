@@ -5,6 +5,7 @@ import Register from './views/register';
 import Home from './views/Home';
 import Dashboard from './views/Dashboard';
 import GoogleSearch from './widgets/GoogleSearch/GoogleSearch';
+import FollowersInstagram from './widgets/FollowersInstagram/FollowersInstagram';
 
 
 function App() {
@@ -34,6 +35,11 @@ function App() {
       <Route 
         path="/GoogleSearch" 
         element={<GoogleSearch />} 
+      />
+
+      <Route 
+        path="/FollowersInstagram" 
+        element={<FollowersInstagram />} 
       />
 
       <Route 
