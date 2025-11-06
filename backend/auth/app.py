@@ -10,16 +10,20 @@ from Controllers.usersController import (
     register_oauth_user,
 )
 
+# Inclusion des instances Blueprint des controllers
 from Controllers.dashboardController import dashboard_bp
 from Controllers.servicesController import service_bp
+from Controllers.widgetsController import widget_bp
 
 load_dotenv()
 
 app = Flask(__name__)
 db.init_app(app)
 
+# Appel des routess depuis le controller via Blueprint
 app.register_blueprint(dashboard_bp)
 app.register_blueprint(service_bp)
+app.register_blueprint(widget_bp)
 
 # Configuration via .env
 app.config.from_mapping(

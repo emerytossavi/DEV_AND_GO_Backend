@@ -23,8 +23,20 @@ service_bp = Blueprint("service", __name__)
 def get_services():
     # return jsonify({"test" : 1})
     try:
-        services = Service().all()
-        return jsonify(services), 200
+        all_services = Service().all()
+        results = []
+
+        for service in all_services:
+            widgets = Widget().where("service_id", "=", service["id"]).get()
+
+            service_data = dict(service)
+            # join widgets to each services
+            service_data["widgets"] = widgets
+
+            results.append(service_data)
+
+        return jsonify(results), 200
+
     except Exception as e:
         return jsonify({"error": str(e)}), 500
 
@@ -43,7 +55,7 @@ def get_widgets(id):
     widgets = Widget().where("service_id", "=", id).get()
     return jsonify(widgets)
 
-# service activation by user 
+# service activation by user
 @service_bp.route("/user/services/subscribe", methods=["POST"])
 def subscribe_service():
     data = request.json
