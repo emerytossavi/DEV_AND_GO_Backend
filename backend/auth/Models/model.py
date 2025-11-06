@@ -130,3 +130,34 @@ class Model:
         result = cursor.fetchone()
         cursor.close()
         return result
+    
+    def reset_password(self, token, hashed_password):
+        if self.table != "users":
+            raise ValueError("Cette méthode ne peut être utilisée que sur la table 'users'.")
+
+        token_model = Model(self.conn, "tokens")
+        token_data = token_model.find_one("token = ? AND type = ?", (token, "password_reset"))
+
+        if not token_data:
+            return {"error": "Token invalide."}
+        if token_data["is_used"]:
+            return {"error": "Ce lien a déjà été utilisé."}
+        if token_data["expires_at"] < datetime.utcnow():
+            return {"error": "Le lien a expiré."}
+
+        cursor = self.conn.cursor()
+        cursor.execute(
+            "UPDATE users SET password = ? WHERE id = ?",
+            (hashed_password, token_data["user_id"])
+        )
+        self.conn.commit()
+        cursor.close()
+
+        token_model.update({
+            "id": token_data["id"],
+            "is_used": 1,
+            "expires_at": token_data["expires_at"],
+        })
+
+        return {"message": "Votre mot de passe a été réinitialisé avec succès."}
+
