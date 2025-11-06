@@ -3,6 +3,7 @@ import { Routes, Route } from 'react-router-dom';
 import Login from './views/login';
 import Register from './views/register';
 import Home from './views/Home';
+import Dashboard from './views/Dashboard';
 
 
 function App() {
@@ -22,6 +23,11 @@ function App() {
       <Route 
         path="/" 
         element={<Home />} 
+      />
+
+      <Route 
+        path="/dashboard" 
+        element={<Dashboard />} 
       />
 
       <Route 
