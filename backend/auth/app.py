@@ -14,6 +14,7 @@ from Controllers.usersController import (
 from Controllers.dashboardController import dashboard_bp
 from Controllers.servicesController import service_bp
 from Controllers.widgetsController import widget_bp
+from Controllers.aboutController import about_bp
 
 load_dotenv()
 
@@ -24,6 +25,7 @@ db.init_app(app)
 app.register_blueprint(dashboard_bp)
 app.register_blueprint(service_bp)
 app.register_blueprint(widget_bp)
+app.register_blueprint(about_bp)
 
 # Configuration via .env
 app.config.from_mapping(
