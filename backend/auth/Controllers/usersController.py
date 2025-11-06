@@ -3,8 +3,9 @@ from datetime import datetime, timedelta
 from flask import request
 from werkzeug.security import generate_password_hash, check_password_hash
 from Models.model import Model
-from Utils.Mailer import send_verification_email
+from Utils.Mailer import *
 from dotenv import load_dotenv
+from Utils.resetPaswordMail import *
 
 load_dotenv()
 
@@ -213,3 +214,45 @@ def register_oauth_user(db_module, data):
             "oauth_provider": user["oauth_provider"],
         },
     }
+
+# REINITIALISER LE MOTT DE PASSE
+def request_password_reset(db_module):
+    email = request.form["email"]
+
+    user_model = Model(db_module, "users")
+    user = user_model.find_one("email = ?", (email,))
+    if not user:
+        return {"error": "Aucun utilisateur trouvé avec cet email."}
+
+    token = str(uuid.uuid4())
+    expires_at = datetime.utcnow() + timedelta(hours=1)
+
+    token_model = Model(db_module, "tokens")
+    token_model.create({
+        "user_id": user["id"],
+        "token": token,
+        "type": "password_reset",
+        "expires_at": expires_at,
+    })
+
+    send_reset_password(email, token)
+
+    return {"message": "Un lien de réinitialisation du mot de passe a été envoyé à votre adresse email."}
+
+
+def reset_password(db_module):
+    token = request.form["token"]
+    new_password = request.form["new_password"]
+    confirm_password = request.form["confirm_password"]
+
+    if new_password != confirm_password:
+        return {"error": "Les mots de passe ne correspondent pas."}
+
+    errors = validate_user_input("dev", "dev@example.com", new_password)
+    if errors:
+        return {"errors": errors}
+
+    hashed_password = generate_password_hash(new_password)
+    user_model = Model(db_module, "users")
+    return user_model.reset_password(token, hashed_password)
+

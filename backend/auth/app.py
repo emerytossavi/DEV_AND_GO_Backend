@@ -3,12 +3,8 @@ import os
 from dotenv import load_dotenv
 from authlib.integrations.flask_client import OAuth
 import Config.db as db
-from Controllers.usersController import (
-    register_user,
-    login_user,
-    verify_email_controller,
-    register_oauth_user,
-)
+from Controllers.usersController import *
+
 
 # Inclusion des instances Blueprint des controllers
 from Controllers.dashboardController import dashboard_bp
@@ -48,6 +44,7 @@ google = oauth.register(
     server_metadata_url="https://accounts.google.com/.well-known/openid-configuration",
     client_kwargs={"scope": "openid email profile"},
 )
+
 
 # Routes
 @app.route("/")
@@ -124,7 +121,12 @@ def authorized_google():
         user_info = token.get("userinfo")
 
         if not user_info:
-            return jsonify({"error": "Impossible de récupérer les informations utilisateur"}), 400
+            return (
+                jsonify(
+                    {"error": "Impossible de récupérer les informations utilisateur"}
+                ),
+                400,
+            )
 
         oauth_data = {
             "email": user_info["email"],
@@ -150,6 +152,11 @@ def authorized_google():
 @app.route("/dashboard")
 def dashboard():
     return render_template("dashboard.html")
+
+# REINITIALISER LE MOT DE PASSE
+@app.route("/reset/token", methods=["POST"])
+def reset_password_route():
+    return reset_password(db)
 
 
 # Lancement de l'application
