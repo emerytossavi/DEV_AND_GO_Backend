@@ -1596,3 +1596,56 @@
   font-weight: bold;
   color: #c026d3;
 }
+
+
+/* Profile */
+
+.profile-container {
+  max-width: 600px;
+  margin: 3rem auto;
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  padding: 2rem;
+  font-family: 'Inter', sans-serif;
+}
+
+.profile-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+}
+
+.profile-header h1 span {
+  color: #007bff;
+}
+
+.logout-button {
+  background: #f44336;
+  border: none;
+  color: white;
+  padding: 0.6rem 1rem;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  cursor: pointer;
+}
+
+.logout-button:hover {
+  background: #d32f2f;
+}
+
+.profile-info h2 {
+  margin-bottom: 1rem;
+}
+
+.profile-info ul {
+  list-style: none;
+  padding: 0;
+}
+
+.profile-info li {
+  margin-bottom: 0.5rem;
+}
