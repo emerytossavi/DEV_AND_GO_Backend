@@ -104,7 +104,7 @@ def logout():
     session.clear()
     return jsonify({"message": "Déconnexion réussie"}), 200
 
-
+# VERIFIER LE MAIL  
 @app.route("/verify-email/<token>", methods=["GET"])
 def verify_email(token):
     try:
@@ -169,12 +169,12 @@ def dashboard():
     return render_template("dashboard.html")
 
 
-# REINITIALISER LE MOT DE PASSE
+# REINITIALISER LE MOT DE PASSE 
 @app.route("/reset/token", methods=["POST"])
 def reset_password_route():
     return reset_password(db)
 
 
-# Lancement de l'application
+# Lancement de l'application 
 if __name__ == "__main__":
     app.run(debug=True, host="127.0.0.1", port=5000)
