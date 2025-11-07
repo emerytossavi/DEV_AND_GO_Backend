@@ -13,6 +13,7 @@ from dotenv import load_dotenv
 from authlib.integrations.flask_client import OAuth
 import Config.db as db
 from Controllers.usersController import *
+# from flask_cors import CORS
 
 
 # Inclusion des instances Blueprint des controllers
@@ -25,6 +26,7 @@ load_dotenv()
 
 app = Flask(__name__)
 # app = Flask(__name__, static_folder='../../frontend/dist', static_url_path='/')
+# CORS(app)
 db.init_app(app)
 
 # Appel des routess depuis le controller via Blueprint
@@ -81,11 +83,11 @@ def register():
         return jsonify({"error": "Erreur lors de l'inscription"}), 500
 
 
-@app.route("/login", methods=["GET", "POST"])
+@app.route("/api/login", methods=["GET", "POST"])
 def login():
     try:
-        if request.method == "GET":
-            return render_template("login.html"), 200
+        # if request.method == "GET":
+        #     return render_template("login.html"), 200
         user = login_user(db)
         if "error" in user:
             return jsonify({"message": user["error"]}), 401
@@ -104,20 +106,16 @@ def logout():
     session.clear()
     return jsonify({"message": "Déconnexion réussie"}), 200
 
-
+# VERIFIER LE MAIL  
 @app.route("/verify-email/<token>", methods=["GET"])
 def verify_email(token):
     try:
         result = verify_email_controller(db, token)
         if "error" in result:
-            return render_template(
-                "email_verification_result.html", message=result["error"], success=False
-            )
-        return redirect("/login")
+            return redirect(f"http://localhost:5173/email-verification?success=false&message={result['error']}")
+        return redirect("http://localhost:5173/email-verification?success=true")
     except Exception as e:
-        return render_template(
-            "email_verification_result.html", message=str(e), success=False
-        )
+        return redirect(f"http://localhost:5173/email-verification?success=false&message={str(e)}")
 
 
 # Google OAuth Routes
@@ -157,7 +155,9 @@ def authorized_google():
         session["email"] = result["user"]["email"]
         session["token"] = oauth_data["access_token"]
 
-        return redirect(url_for("dashboard"))
+        # return redirect(url_for("dashboard"))
+        return redirect("http://localhost:5173/dashboard")
+
     except Exception as e:
         return jsonify({"error": f"Erreur OAuth: {str(e)}"}), 500
 
@@ -167,12 +167,21 @@ def dashboard():
     return render_template("dashboard.html")
 
 
-# REINITIALISER LE MOT DE PASSE
-@app.route("/reset/token", methods=["POST"])
+# REINITIALISER LE MOT DE PASSE 
+@app.route("/api/reset/token", methods=["POST"])
 def reset_password_route():
     return reset_password(db)
 
+@app.route("/api/reset-password-request", methods=["POST"])
+def reset_password_request():
+    return request_password_reset(db)
 
-# Lancement de l'application
+@app.route("/reset/<token>", methods=["GET"])
+def show_reset_form(token):
+    return redirect(f"http://localhost:5173/reset-password?token={token}")
+
+
+
+# Lancement de l'application 
 if __name__ == "__main__":
     app.run(debug=True, host="127.0.0.1", port=5000)

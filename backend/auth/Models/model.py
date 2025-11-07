@@ -2,8 +2,12 @@ import sqlite3
 from datetime import datetime
 
 class Model:
-    def __init__(self, db_module, table):
-        self.conn = db_module.get_db()
+    def __init__(self, db_conn, table):
+        if hasattr(db_conn, "get_db"):
+            self.conn = db_conn.get_db()
+        else:
+            self.conn = db_conn
+
         self.conn.row_factory = sqlite3.Row
         self.table = table
 

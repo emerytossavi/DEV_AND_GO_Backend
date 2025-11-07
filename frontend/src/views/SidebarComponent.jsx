@@ -4,25 +4,49 @@ import { Home, Plus, ChevronDown, ChevronUp } from "lucide-react";
 import { Link } from "react-router-dom";
 import InstanceWidgetComponent from "../components/InstanceWidgetComponent";
 
-const SidebarComponent = () => {
+const SERVICES_URL = "http://127.0.0.1:5000/services";
+
+// Le composant reçoit la fonction d'instanciation du parent
+const SidebarComponent = ({ onInstantiateWidget }) => {
   const [services, setServices] = useState([]);
   const [openService, setOpenService] = useState(null);
   const [selectedWidget, setSelectedWidget] = useState(null);
 
   useEffect(() => {
+    // Note: L'appel GET ne nécessite pas withCredentials: true
     axios
-      .get("api/services")
+      .get(SERVICES_URL)
       .then((res) => {
         setServices(res.data);
       })
       .catch((err) => {
         console.error("Error fetching services:", err);
+        // C'est ici que l'erreur CORS apparaît si le backend n'est pas configuré.
       });
   }, []);
 
   const toggleService = (id) => {
     setOpenService(openService === id ? null : id);
   };
+  
+  // NOUVELLE FONCTION pour gérer le clic du bouton '+'
+  const handleAddWidget = (service, widget) => {
+    // Pour l'exemple, nous passons une configuration vide.
+    // Dans un cas réel, vous vérifieriez si 'widget.params' est vide ou non.
+    console.log('Add widget : ', widget, 'du service :', service)
+    const config = {}; 
+
+    if (onInstantiateWidget) {
+        // Appel de la fonction du parent pour lancer la requête POST vers le backend
+        onInstantiateWidget({
+            widget_id: widget.id,
+            serviceName: service.display_name,
+            widgetName: widget.display_name || widget.name,
+            config: config,
+        });
+    }
+  };
+
 
   const handleAddWidget = (widget) => {
     setSelectedWidget(widget);
