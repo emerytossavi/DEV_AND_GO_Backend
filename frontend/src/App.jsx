@@ -7,6 +7,7 @@ import Dashboard from './views/Dashboard';
 import GoogleSearch from './widgets/GoogleSearch/GoogleSearch';
 import FollowersInstagram from './widgets/FollowersInstagram/FollowersInstagram';
 import InteractiveWeather from './widgets/Météo/Météo';
+import DashboardComponent from './views/InstanciationTest';
 
 
 function App() {
@@ -46,6 +47,11 @@ function App() {
       <Route 
         path="/Météo" 
         element={<InteractiveWeather />} 
+      />
+
+      <Route
+        path='/instanciate'
+        element = {<DashboardComponent/>}
       />
 
       <Route 
