@@ -114,9 +114,9 @@ VALUES
 ('weather', 'Weather', 'Provides public weather data using OpenWeather API', 0, 'https://api.openweathermap.org/data/2.5', CURRENT_TIMESTAMP),
 ('reddit', 'Reddit', 'Fetches posts and discussions from public Reddit communities', 0, 'https://www.reddit.com', CURRENT_TIMESTAMP),
 ('youtube', 'YouTube', 'Displays private and public YouTube data using OAuth2', 1, 'https://www.googleapis.com/youtube/v3', CURRENT_TIMESTAMP),
-('linkedin', 'LinkedIn', 'Shows profile and company data through OAuth2', 1, 'https://api.linkedin.com/v2', CURRENT_TIMESTAMP),
 ('crypto', 'Crypto', "Displays crypto's evolution", 0, 'https://data-api.coindesk.com/index/cc/v1/latest/tick', CURRENT_TIMESTAMP),
-('search', 'Google Search', "Google Search", 0, 'https://www.googleapis.com/customsearch/v1', CURRENT_TIMESTAMP);
+('search', 'Google Search', "Google Search", 0, 'https://www.googleapis.com/customsearch/v1', CURRENT_TIMESTAMP),
+('instagram', 'Instagram', "Displays 50 followers of the user", 0, 'https://www.googleapis.com/customsearch/v1', CURRENT_TIMESTAMP);
 
 -- For widgets
 INSERT INTO widgets (service_id, name, display_name, description, refresh_default, created_at)
@@ -130,23 +130,19 @@ VALUES
 (3, 'channel_info', 'Channel Info', 'Displays statistics and info for a YouTube channel', 600, CURRENT_TIMESTAMP),
 (3, 'video_comments', 'Video Comments', 'Shows the latest comments from a specific YouTube video', 600, CURRENT_TIMESTAMP),
 
-(4, 'profile_summary', 'Profile Summary', 'Displays user profile details (headline, name, location)', 600, CURRENT_TIMESTAMP),
-(4, 'company_updates', 'Company Updates', 'Displays recent posts from a specific LinkedIn company page', 600, CURRENT_TIMESTAMP),
 
-(5, 'crypto_latest', 'Crypto Latest Price', 'Displays the latest price of a specific cryptocurrency', 600, CURRENT_TIMESTAMP),
-(5, 'crypto_comparison', 'Crypto Comparison', 'Compares prices between two cryptocurrencies', 600, CURRENT_TIMESTAMP),
-(5, 'crypto_history', 'Crypto Historical Data', 'Displays historical OHLCV data for a crypto', 600, CURRENT_TIMESTAMP),
+(4, 'crypto_latest', 'Crypto Latest Price', 'Displays the latest price of a specific cryptocurrency', 600, CURRENT_TIMESTAMP),
+(4, 'crypto_comparison', 'Crypto Comparison', 'Compares prices between two cryptocurrencies', 600, CURRENT_TIMESTAMP),
+(4, 'crypto_history', 'Crypto Historical Data', 'Displays historical OHLCV data for a crypto', 600, CURRENT_TIMESTAMP),
 
-(6, 'search_results', 'Search Results', 'Displays Google search results for a given keyword', 600, CURRENT_TIMESTAMP);
+(5, 'search_results', 'Search Results', 'Displays Google search results for a given keyword', 600, CURRENT_TIMESTAMP);
 
 
 -- For widgets parameters
 INSERT INTO widget_params (widget_id, param_name, param_type, is_required)
 VALUES
 (1, 'city', 'string', 1),
-(1, 'units', 'string', 0),
 (2, 'city', 'string', 1),
-(2, 'units', 'string', 0),
 
 (3, 'subreddit', 'string', 1),
 (3, 'limit', 'integer', 0),
@@ -161,7 +157,7 @@ VALUES
 (7, 'company_id', 'string', 1),
 
 (9, 'market', 'string', 1),
-(9, 'symbol', 'string', 1),
+(9, 'instruments', 'string', 1),
 
 (10, 'market', 'string', 1),
 (10, 'symbol1', 'string', 1),
