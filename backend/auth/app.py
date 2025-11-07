@@ -27,17 +27,18 @@ load_dotenv()
 
 app = Flask(__name__)
 # app = Flask(__name__, static_folder='../../frontend/dist', static_url_path='/')
-CORS(app, 
-    resources={r"/api/*": {"origins": "http://localhost:5173"}}, 
-    supports_credentials=True, 
-    allow_headers=["Content-Type", "Authorization", "X-Requested-With"]
+CORS(
+    app,
+    resources={r"/api/*": {"origins": "http://localhost:5173"}},
+    supports_credentials=True,
+    allow_headers=["Content-Type", "Authorization", "X-Requested-With"],
 )
 db.init_app(app)
 
 # Appel des routess depuis le controller via Blueprint
-app.register_blueprint(dashboard_bp, url_prefix='/api')
-app.register_blueprint(service_bp, url_prefix='/api')
-app.register_blueprint(widget_bp, url_prefix='/api')
+app.register_blueprint(dashboard_bp, url_prefix="/api")
+app.register_blueprint(service_bp, url_prefix="/api")
+app.register_blueprint(widget_bp, url_prefix="/api")
 app.register_blueprint(about_bp)
 app.register_blueprint(proxy_bp)
 
@@ -112,16 +113,21 @@ def logout():
     session.clear()
     return jsonify({"message": "Déconnexion réussie"}), 200
 
-# VERIFIER LE MAIL  
+
+# VERIFIER LE MAIL
 @app.route("/verify-email/<token>", methods=["GET"])
 def verify_email(token):
     try:
         result = verify_email_controller(db, token)
         if "error" in result:
-            return redirect(f"http://localhost:5173/email-verification?success=false&message={result['error']}")
+            return redirect(
+                f"http://localhost:5173/email-verification?success=false&message={result['error']}"
+            )
         return redirect("http://localhost:5173/email-verification?success=true")
     except Exception as e:
-        return redirect(f"http://localhost:5173/email-verification?success=false&message={str(e)}")
+        return redirect(
+            f"http://localhost:5173/email-verification?success=false&message={str(e)}"
+        )
 
 
 # Google OAuth Routes
@@ -173,21 +179,56 @@ def dashboard():
     return render_template("dashboard.html")
 
 
-# REINITIALISER LE MOT DE PASSE 
+# REINITIALISER LE MOT DE PASSE
 @app.route("/api/reset/token", methods=["POST"])
 def reset_password_route():
     return reset_password(db)
+
 
 @app.route("/api/reset-password-request", methods=["POST"])
 def reset_password_request():
     return request_password_reset(db)
 
+
 @app.route("/reset/<token>", methods=["GET"])
 def show_reset_form(token):
     return redirect(f"http://localhost:5173/reset-password?token={token}")
 
+# GATEWAY
+@app.route("/api/me", methods=["GET"])
+def get_current_user():
+    try:
+        user_id = session.get("userId")
+        if not user_id:
+            return jsonify({"user": []}), 401
+
+        user_model = Model(db, "users")
+        user = user_model.read(id=user_id)
+
+        if not user:
+            return jsonify({"error": "Utilisateur introuvable"}), 404
+
+        user_data = dict(user)
+
+        user_data.pop("password", None)
+        user_data.pop("verification_token", None)
+
+        return jsonify({"user": user_data}), 200
+
+    except Exception as e:
+        return (
+            jsonify(
+                {
+                    "error": "Erreur lors de la récupération de l'utilisateur",
+                    "details": str(e),
+                }
+            ),
+            500,
+        )
 
 
-# Lancement de l'application 
+
+
+# Lancement de l'application
 if __name__ == "__main__":
     app.run(debug=True, host="127.0.0.1", port=5000)
