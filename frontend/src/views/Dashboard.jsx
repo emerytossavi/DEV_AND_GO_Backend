@@ -1,92 +1,101 @@
-import React, { useState } from 'react';
-import { Search, Home, Plus, RefreshCw, User, Rss, Settings } from 'lucide-react';
-import { Link } from 'react-router-dom';
-import SidebarComponent from './SidebarComponent';
+import React, { useEffect, useState } from "react";
+import SidebarComponent from "./SidebarComponent";
+import axios from "axios";
 
-export default function App() {
-  const [filterQuery, setFilterQuery] = useState('');
+// Import your widgets
+import InteractiveWeather from './../widgets/Météo/Météo';
+// import InteractiveWeather from "../widgets/InteractiveWeather";
+import SubredditLatest from './../widgets/Reddit/SubredditLatest';
 
-  const feeds = [
-    { 
-      icon: '🌐', 
-      name: 'Webpage to RSS Feed', 
-      url: 'https://us.gaytherwatchs.tech/en/library/god-uni',
-      color: 'feed-icon-blue' 
-    },
-    { 
-      icon: '📌', 
-      name: 'Pinterest RSS Feed', 
-      url: 'https://za.aw/Ideas/CwEIcai/UIpJi/inuFunf/',
-      color: 'feed-icon-red' 
-    },
-    { 
-      icon: '📰', 
-      name: 'NPR RSS Feed', 
-      url: 'https://ok.sy/other/raching/kbsAta06/a/vesd.xml',
-      color: 'feed-icon-blue'
-    },
-  ];
 
-  const filteredFeeds = feeds.filter(feed =>
-    feed.name.toLowerCase().includes(filterQuery.toLowerCase())
-  );
+const WIDGET_COMPONENTS = {
+  subreddit_latest: SubredditLatest,
+  city_temperature: InteractiveWeather,
+};
+
+const Dashboard = () => {
+  const [widgets, setWidgets] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const userId = 1;
+
+  useEffect(() => {
+    const fetchUserWidgets = async () => {
+      try {
+        const res = await axios.get(`api/dashboard/${userId}/widgets`);
+        console.log(res.data);
+        setWidgets(res.data);
+      } catch (err) {
+        console.error("Error fetching widgets:", err);
+      } finally {
+        setLoading(false);
+      }
+    };
+    fetchUserWidgets();
+  }, [userId]);
+
+  if (loading)
+    return (
+      <div className="flex items-center justify-center h-screen bg-[#0b0014] text-white">
+        Loading dashboard...
+      </div>
+    );
 
   return (
-    <div className='page'>
-        <div className="container">
-            <SidebarComponent />
-            <div className="main-content">
-                <header className="header">
-                <h1 className="header-title">My Feeds({feeds.length})</h1>
-                <div className="header-actions">
-                    <button className="main-new-feed-btn">
-                    <Plus className="w-4 h-4" />
-                    New Feed
-                    </button>
-                    <button className="icon-button">
-                    <RefreshCw className="w-5 h-5" />
-                    </button>
-                    <div className="user-avatar"></div>
-                </div>
-                </header>
+    <div className="flex min-h-screen bg-[#0b0014] text-white">
+      <SidebarComponent />
+      <div className="flex-1 p-6 overflow-y-auto">
+        <h1 className="text-3xl font-bold text-orange-400 mb-6">
+          Dashboard
+        </h1>
 
-                <div className="content-area">
-                <div className="filter-container">
-                    <p className="content-intro">Here are all your feeds click to find available widget</p>
-                    
-                    <div className="filter-container">
-                    <Search className="filter-icon" />
-                    <input
-                        type="text"
-                        placeholder="Filter by"
-                        value={filterQuery}
-                        onChange={(e) => setFilterQuery(e.target.value)}
-                        className="filter-input"
-                    />
-                    </div>
-                </div>
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {widgets.length === 0 ? (
+            <p className="text-gray-400">
+              No widgets added yet.
+            </p>
+          ) : (
+            widgets.map((widget) => {
+              const WidgetComponent =
+                WIDGET_COMPONENTS[widget.widget_name] || null;
 
-                <div className="feed-grid">
-                    {filteredFeeds.map((feed, index) => (
-                    <div
-                        key={index}
-                        className="feed-card"
-                    >
-                        <div className="feed-content">
-                        <div className={`feed-icon-container ${feed.color}`}>
-                            {feed.icon}
-                        </div>
-                        <div className="feed-info">
-                            <h3 className="feed-name">{feed.name}</h3>
-                            <p className="feed-url">{feed.url}</p>
-                        </div>
-                        </div>
-                    </div>
-                    ))}
+              if (!WidgetComponent)
+                return (
+                  <div
+                    key={widget.id}
+                    className="bg-[#141423] p-6 rounded-xl shadow-lg text-center text-gray-400"
+                  >
+                    <p>
+                      Unknown widget type:{" "}
+                      <span className="text-orange-400 font-semibold">
+                        {widget.widget_name}
+                      </span>
+                    </p>
+                  </div>
+                );
+
+              // Extract params from widget.config
+              const props = {
+                ...widget.config,
+                querySubreddit: widget.config.subreddit,
+                limit: widget.config.limit,
+                finalUrl: widget.final_url,
+                refreshRate: widget.refresh_rate,
+              };
+
+              return (
+                <div
+                  key={widget.id}
+                  className="bg-[#141423] rounded-xl p-4 shadow-lg"
+                >
+                  <WidgetComponent {...props} />
                 </div>
-                </div>
-            </div>
+              );
+            })
+          )}
         </div>
+      </div>
     </div>
   );
-}
+};
+
+export default Dashboard;

@@ -7,6 +7,7 @@ import Dashboard from './views/Dashboard';
 import GoogleSearch from './widgets/GoogleSearch/GoogleSearch';
 import FollowersInstagram from './widgets/FollowersInstagram/FollowersInstagram';
 import InteractiveWeather from './widgets/Météo/Météo';
+import SubredditLatest from './widgets/Reddit/SubredditLatest';
 
 
 function App() {

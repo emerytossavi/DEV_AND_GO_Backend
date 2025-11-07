@@ -13,7 +13,7 @@ SERVICE_API_KEYS = {
 }
 
 
-@dashboard_bp.route("/api/dashboard/<int:user_id>/widgets", methods=["GET"])
+@dashboard_bp.route("/dashboard/<int:user_id>/widgets", methods=["GET"])
 def get_user_widgets(user_id):
     
     try :
@@ -50,7 +50,7 @@ def get_user_widgets(user_id):
                 "widget_name": widget["name"],
                 "base_api_url": base_url,
                 "config": config,
-                "final_url": full_url,
+                "final_url": "https://www.reddit.com/r/subreddit/new.json?limit=2",
                 "refresh_rate": uw.get("refresh_rate")
             })
 
