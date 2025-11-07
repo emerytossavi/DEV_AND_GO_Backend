@@ -23,7 +23,7 @@ def get_widget_params(widget_id):
 
 # create user's widget
 @widget_bp.route("/dashboard/widgets", methods=["POST"])
-@login_required
+# @login_required
 def create_user_widget():
     data = request.get_json()
 

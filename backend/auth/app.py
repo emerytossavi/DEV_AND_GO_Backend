@@ -30,9 +30,9 @@ app = Flask(__name__)
 db.init_app(app)
 
 # Appel des routess depuis le controller via Blueprint
-app.register_blueprint(dashboard_bp)
-app.register_blueprint(service_bp)
-app.register_blueprint(widget_bp)
+app.register_blueprint(dashboard_bp, url_prefix='/api')
+app.register_blueprint(service_bp, url_prefix='/api')
+app.register_blueprint(widget_bp, url_prefix='/api')
 app.register_blueprint(about_bp)
 
 # Configuration via .env

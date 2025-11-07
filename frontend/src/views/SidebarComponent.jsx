@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import axios from "axios";
 import { Home, Plus, ChevronDown, ChevronUp } from "lucide-react";
 import { Link } from "react-router-dom";
+import InstanceWidgetComponent from "../components/InstanceWidgetComponent";
 
 const SERVICES_URL = "http://127.0.0.1:5000/services";
 
@@ -9,6 +10,7 @@ const SERVICES_URL = "http://127.0.0.1:5000/services";
 const SidebarComponent = ({ onInstantiateWidget }) => {
   const [services, setServices] = useState([]);
   const [openService, setOpenService] = useState(null);
+  const [selectedWidget, setSelectedWidget] = useState(null);
 
   useEffect(() => {
     // Note: L'appel GET ne nécessite pas withCredentials: true
@@ -46,6 +48,38 @@ const SidebarComponent = ({ onInstantiateWidget }) => {
   };
 
 
+  const handleAddWidget = (widget) => {
+    setSelectedWidget(widget);
+  };
+
+  const handleCloseModal = () => {
+    setSelectedWidget(null);
+  };
+
+  const handleSaveWidget = (data) => {
+    const user_id = 1;
+
+    const form = {
+      user_id,
+      widget_id: data.widget_id,
+      config: data.params,
+      refresh_rate: data.refresh_rate,
+    };
+
+    console.log("Widget configured:", form);
+
+    axios
+      .post("api/dashboard/widgets", form)
+      .then((res) => {
+        console.log("Widget saved successfully:", res.data);
+      })
+      .catch((err) => {
+        console.error("Error saving widget:", err);
+      })
+      .finally(() => handleCloseModal());
+  };
+
+
   return (
     <div className="sidebar w-64 bg-[#0b0014] text-gray-200 h-screen flex flex-col p-4">
       <div className="logo-group flex items-center mb-6">
@@ -70,11 +104,9 @@ const SidebarComponent = ({ onInstantiateWidget }) => {
         <div className="h-[1px] bg-gray-700"></div>
       </div>
 
-      {/* Liste des services + widgets */}
       <div className="services-list flex-1 overflow-y-auto mt-2">
         {services.map((service) => (
           <div key={service.id} className="mb-3">
-            {/* Header du service */}
             <button
               onClick={() => toggleService(service.id)}
               className="flex items-center justify-between w-full text-left p-2 rounded hover:bg-fuchsia-700 transition"
@@ -87,7 +119,6 @@ const SidebarComponent = ({ onInstantiateWidget }) => {
               )}
             </button>
 
-            {/* Widgets déroulants */}
             {openService === service.id && (
               <div className="ml-4 mt-1 space-y-1">
                 {service.widgets?.map((widget) => (
@@ -98,8 +129,7 @@ const SidebarComponent = ({ onInstantiateWidget }) => {
                     <span>{widget.display_name || widget.name}</span>
                     <button
                       className="p-1 hover:text-fuchsia-400 transition"
-                      // UTILISE MAINTENANT handleAddWidget AU LIEU DE console.log
-                      onClick={() => handleAddWidget(service, widget)}
+                      onClick={() => handleAddWidget(widget)}
                     >
                       <Plus className="w-4 h-4" />
                     </button>
@@ -110,6 +140,14 @@ const SidebarComponent = ({ onInstantiateWidget }) => {
           </div>
         ))}
       </div>
+
+      {selectedWidget && (
+        <InstanceWidgetComponent
+          widget={selectedWidget}
+          onClose={handleCloseModal}
+          onSave={handleSaveWidget}
+        />
+      )}
     </div>
   );
 };
