@@ -32,6 +32,10 @@ export default function Login() {
       const response = await axios.post('/api/login', form);
 
       if (response.status === 200) {
+        console.log(response)
+        sessionStorage.setItem('user', JSON.stringify(response.data.user.user))
+        sessionStorage.setItem('token', JSON.stringify(response.data.user.token))
+
         setErrors([]);
         navigate('/dashboard');
       } else {

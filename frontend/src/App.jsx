@@ -4,6 +4,7 @@ import Login from './views/login';
 import Register from './views/register';
 import Home from './views/Home';
 import Dashboard from './views/Dashboard';
+import Profile from './views/Profile';
 import GoogleSearch from './widgets/GoogleSearch/GoogleSearch';
 import FollowersInstagram from './widgets/FollowersInstagram/FollowersInstagram';
 import InteractiveWeather from './widgets/Météo/Météo';
@@ -12,7 +13,6 @@ import ForgotPassword from './views/forgotPassword';
 import ResetPassword from './views/emails/ResetPassword';
 import ProtectedRoute from './components/ProtectedRoute';
 import FreeRoute from './components/FreeRoute';
-
 
 function App() {
   return (
@@ -51,6 +51,11 @@ function App() {
       />
 
       <Route
+        path="/profile"
+        element={<Profile />}
+      />
+
+      <Route
         path="/GoogleSearch"
         element={<GoogleSearch />}
       />
@@ -84,7 +89,9 @@ function App() {
         path="*"
         element={<div>404 - Page not found</div>}
       />
+
     </Routes>
+
   );
 }
 
