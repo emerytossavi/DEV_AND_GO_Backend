@@ -6,11 +6,15 @@ import axios from "axios";
 import InteractiveWeather from './../widgets/Météo/Météo';
 // import InteractiveWeather from "../widgets/InteractiveWeather";
 import SubredditLatest from './../widgets/Reddit/SubredditLatest';
+import CryptoLatest from './../widgets/Crypto/CryptoLatest';
+import CityForecast from './../widgets/Météo/CityForecast';
 
 
 const WIDGET_COMPONENTS = {
   subreddit_latest: SubredditLatest,
   city_temperature: InteractiveWeather,
+  crypto_latest: CryptoLatest,
+  city_forecast: CityForecast,
 };
 
 const Dashboard = () => {
