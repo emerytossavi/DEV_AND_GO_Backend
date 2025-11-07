@@ -51,7 +51,7 @@ const InteractiveWeather = ({ city, refresh_rate = 600000 }) => {
   }, [refresh_rate]);
 
   return (
-    <div className="w-full max-w-md bg-[#141423] text-white rounded-2xl shadow-lg p-6 transition-all duration-500">
+    <div className="w-full max-w-md text-white rounded-2xl shadow-lg p-6 transition-all duration-500">
       <h2 className="text-2xl font-bold mb-4 text-orange-400">
         Weather – {city ? city.charAt(0).toUpperCase() + city.slice(1) : "Unknown"}
       </h2>

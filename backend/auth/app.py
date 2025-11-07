@@ -13,7 +13,7 @@ from dotenv import load_dotenv
 from authlib.integrations.flask_client import OAuth
 import Config.db as db
 from Controllers.usersController import *
-# from flask_cors import CORS
+from flask_cors import CORS
 
 
 # Inclusion des instances Blueprint des controllers
@@ -21,12 +21,17 @@ from Controllers.dashboardController import dashboard_bp
 from Controllers.servicesController import service_bp
 from Controllers.widgetsController import widget_bp
 from Controllers.aboutController import about_bp
+from Controllers.proxyController import proxy_bp
 
 load_dotenv()
 
 app = Flask(__name__)
 # app = Flask(__name__, static_folder='../../frontend/dist', static_url_path='/')
-# CORS(app)
+CORS(app, 
+    resources={r"/api/*": {"origins": "http://localhost:5173"}}, 
+    supports_credentials=True, 
+    allow_headers=["Content-Type", "Authorization", "X-Requested-With"]
+)
 db.init_app(app)
 
 # Appel des routess depuis le controller via Blueprint
@@ -34,6 +39,7 @@ app.register_blueprint(dashboard_bp, url_prefix='/api')
 app.register_blueprint(service_bp, url_prefix='/api')
 app.register_blueprint(widget_bp, url_prefix='/api')
 app.register_blueprint(about_bp)
+app.register_blueprint(proxy_bp)
 
 # Configuration via .env
 app.config.from_mapping(

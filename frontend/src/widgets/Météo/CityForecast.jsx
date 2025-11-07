@@ -36,7 +36,7 @@ const CityForecast = ({ city, units = "metric", refresh_rate = 600000 }) => {
   }, [refresh_rate]);
 
   return (
-    <div className="w-full max-w-md bg-[#141423] text-white rounded-2xl shadow-lg p-6">
+    <div className="w-full max-w-md text-white rounded-2xl shadow-lg p-6">
       <h2 className="text-2xl font-bold mb-4 text-orange-400">
         5-Day Forecast – {city}
       </h2>

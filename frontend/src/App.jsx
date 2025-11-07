@@ -10,8 +10,6 @@ import InteractiveWeather from './widgets/Météo/Météo';
 import EmailVerification from './views/emails/EmailVerification';
 import ForgotPassword from './views/forgotPassword';
 import ResetPassword from './views/emails/ResetPassword';
-import DashboardComponent from './views/InstanciationTest';
-import SubredditLatest from './widgets/Reddit/SubredditLatest';
 
 
 function App() {
@@ -66,11 +64,6 @@ function App() {
       <Route
         path="/reset-password"
         element={<ResetPassword />}
-      />
-
-      <Route
-        path='/instanciate'
-        element = {<DashboardComponent/>}
       />
 
       <Route

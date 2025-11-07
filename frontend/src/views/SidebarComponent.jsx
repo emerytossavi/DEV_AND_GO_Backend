@@ -4,7 +4,7 @@ import { Home, Plus, ChevronDown, ChevronUp } from "lucide-react";
 import { Link } from "react-router-dom";
 import InstanceWidgetComponent from "../components/InstanceWidgetComponent";
 
-const SidebarComponent = () => {
+const SidebarComponent = ({ onWidgetSaved }) => {
   const [services, setServices] = useState([]);
   const [openService, setOpenService] = useState(null);
   const [selectedWidget, setSelectedWidget] = useState(null);
@@ -48,6 +48,9 @@ const SidebarComponent = () => {
       .post("api/dashboard/widgets", form)
       .then((res) => {
         console.log("Widget saved successfully:", res.data);
+        if (onWidgetSaved) {
+          onWidgetSaved(); 
+        }
       })
       .catch((err) => {
         console.error("Error saving widget:", err);
