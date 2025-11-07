@@ -81,11 +81,11 @@ def register():
         return jsonify({"error": "Erreur lors de l'inscription"}), 500
 
 
-@app.route("/login", methods=["GET", "POST"])
+@app.route("/api/login", methods=["GET", "POST"])
 def login():
     try:
-        if request.method == "GET":
-            return render_template("login.html"), 200
+        # if request.method == "GET":
+        #     return render_template("login.html"), 200
         user = login_user(db)
         if "error" in user:
             return jsonify({"message": user["error"]}), 401
@@ -157,7 +157,9 @@ def authorized_google():
         session["email"] = result["user"]["email"]
         session["token"] = oauth_data["access_token"]
 
-        return redirect(url_for("dashboard"))
+        # return redirect(url_for("dashboard"))
+        return redirect("http://localhost:5173/dashboard")
+
     except Exception as e:
         return jsonify({"error": f"Erreur OAuth: {str(e)}"}), 500
 
