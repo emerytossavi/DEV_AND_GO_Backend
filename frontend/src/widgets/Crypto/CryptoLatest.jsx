@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from "react";
+import '../../views/Style.css'
 
 const CryptoLatest = ({ market = "sda", symbol = "BTC-USD", refresh_rate = 600000 }) => {
   const [price, setPrice] = useState(null);
@@ -29,15 +30,15 @@ const CryptoLatest = ({ market = "sda", symbol = "BTC-USD", refresh_rate = 60000
   }, [refresh_rate]);
 
   return (
-    <div className="w-full max-w-md bg-[#141423] text-white rounded-2xl shadow-lg p-6">
-      <h2 className="text-2xl font-bold mb-4 text-orange-400">
+    <div className="crypto-widget-container">
+      <h2 className="crypto-title">
         {symbol} – Latest Price
       </h2>
-      {error && <p className="text-red-400">{error}</p>}
+      {error && <p className="crypto-error">{error}</p>}
       {price ? (
-        <p className="text-4xl font-semibold text-green-400">{price}</p>
+        <p className="crypto-price">{price}</p>
       ) : (
-        <p className="text-gray-400">Loading price...</p>
+        <p className="crypto-loading">Loading price...</p>
       )}
     </div>
   );

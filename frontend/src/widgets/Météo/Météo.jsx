@@ -27,7 +27,6 @@ const InteractiveWeather = ({ city, refresh_rate = 600000 }) => {
 
       const data = await response.json();
       setWeatherData(data);
-      console.log(`Weather updated at ${new Date().toLocaleTimeString()}`);
     } catch (err) {
       setError(err.message);
     } finally {
@@ -43,7 +42,6 @@ const InteractiveWeather = ({ city, refresh_rate = 600000 }) => {
     if (refresh_rate > 0) {
       const interval = setInterval(() => {
         setRefreshTrigger((t) => t + 1);
-        console.log("Component refreshed");
       }, refresh_rate);
 
       return () => clearInterval(interval);
@@ -51,49 +49,49 @@ const InteractiveWeather = ({ city, refresh_rate = 600000 }) => {
   }, [refresh_rate]);
 
   return (
-    <div className="w-full max-w-md text-white rounded-2xl shadow-lg p-6 transition-all duration-500">
-      <h2 className="text-2xl font-bold mb-4 text-orange-400">
+    <div className="weather-widget-container">
+      <h2 className="weather-title">
         Weather – {city ? city.charAt(0).toUpperCase() + city.slice(1) : "Unknown"}
       </h2>
 
       {error && (
-        <p className="text-red-400 bg-red-950/30 p-2 rounded mb-3">{error}</p>
+        <p className="weather-error">{error}</p>
       )}
 
       {loading && !error && (
-        <p className="text-yellow-400 mb-3">Loading weather data...</p>
+        <p className="weather-loading">Loading weather data...</p>
       )}
 
       {!loading && !error && weatherData && (
-        <div className="space-y-2 animate-fade-in">
-          <h3 className="text-xl font-semibold">
+        <div className="weather-data-section">
+          <h3 className="weather-city-country">
             {weatherData.name}, {weatherData.sys.country}
           </h3>
-          <p className="text-gray-300">
+          <p className="weather-detail">
             Temperature: {Math.round(weatherData.main.temp)}°C (feels like{" "}
             {Math.round(weatherData.main.feels_like)}°C)
           </p>
-          <p className="text-gray-300 flex items-center gap-2">
+          <p className="weather-detail weather-condition">
             Condition:{" "}
-            <span className="capitalize">
+            <span className="weather-condition-text">
               {weatherData.weather[0].description}
             </span>
             {weatherData.weather[0].icon && (
               <img
                 src={`http://openweathermap.org/img/w/${weatherData.weather[0].icon}.png`}
                 alt={weatherData.weather[0].description}
-                className="w-8 h-8 inline-block"
+                className="weather-icon"
               />
             )}
           </p>
-          <p className="text-gray-300">Humidity: {weatherData.main.humidity}%</p>
-          <p className="text-gray-300">Wind: {weatherData.wind.speed} m/s</p>
-          <p className="text-gray-300">Pressure: {weatherData.main.pressure} hPa</p>
+          <p className="weather-detail">Humidity: {weatherData.main.humidity}%</p>
+          <p className="weather-detail">Wind: {weatherData.wind.speed} m/s</p>
+          <p className="weather-detail">Pressure: {weatherData.main.pressure} hPa</p>
         </div>
       )}
 
       {!loading && !error && !weatherData && (
-        <p className="text-gray-400">No weather data available for {city}.</p>
+        <p className="weather-no-data">No weather data available for {city}.</p>
       )}
     </div>
   );

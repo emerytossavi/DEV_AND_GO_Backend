@@ -1334,13 +1334,13 @@
 }
 
 .weather-form input[type="text"]:focus {
-  border-color: #007bff;
+  border-color: #1e40af;
   outline: none;
 }
 
 .weather-button {
   padding: 12px 20px;
-  background-color: #007bff;
+  background-color: #1e40af;
   color: white;
   border: none;
   border-radius: 8px;
@@ -1365,9 +1365,9 @@
 }
 
 .weather-result-box h3 {
-  color: #333;
+  color: #000000;
   margin-top: 0;
-  border-bottom: 2px solid #007bff;
+  border-bottom: 2px solid #1e40af;
   display: inline-block;
   padding-bottom: 5px;
 }
@@ -1387,13 +1387,90 @@
 }
 
 .weather-loading {
-  color: #007bff;
+  color: #1e40af;
   font-style: italic;
 }
 
 .weather-icon {
   vertical-align: middle;
   margin-left: 5px;
+}
+
+.weather-widget-container {
+  width: 100%;
+  max-width: 400px;
+  background-color: #ffffff;
+  color: #050505;
+  border-radius: 12px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  padding: 24px;
+  transition: all 0.5s ease;
+  border: 1px solid #e5e5e5;
+}
+
+.weather-title {
+  font-size: 24px;
+  font-weight: bold;
+  color: #1e40af;
+  margin-bottom: 16px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.weather-error {
+  color: #cc0000;
+  background-color: #ffeaea;
+  padding: 8px;
+  border-radius: 4px;
+  margin-bottom: 12px;
+  border: 1px solid #cc0000;
+  font-weight: 500;
+}
+
+.weather-loading {
+  color: #8a6d3b;
+  margin-bottom: 12px;
+}
+
+.weather-data-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.weather-city-country {
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: 4px;
+  color: #000000;
+}
+
+.weather-detail {
+  color: #000000;
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+.weather-condition {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.weather-condition-text {
+  text-transform: capitalize;
+}
+
+.weather-icon {
+  width: 32px;
+  height: 32px;
+  display: inline-block;
+  vertical-align: middle;
+}
+
+.weather-no-data {
+  color: #999999;
+  font-style: italic;
 }
 
 
@@ -1563,8 +1640,8 @@
 
 .dashboard-title {
   font-size: 30px;
-  font-weight: bold;
-  color: #c026d3; 
+  font-weight: 800;
+  color: #1e40af; 
   margin-bottom: 24px;
 }
 
@@ -1573,26 +1650,347 @@
   grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
   gap: 24px;
   grid-auto-rows: minmax(min-content, max-content);
+  align-items: start;
 }
 
 .widget-wrapper {
-  background-color: #ffffff; 
   border-radius: 12px;
   padding: 16px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-  border: 1px solid #e5e5e5;
   display: flex;
   flex-direction: column;
 }
 
 .unknown-widget {
   background-color: #fff0f5; 
-  color: #9c4a9c;
+  color: #1e40af;
   text-align: center;
   padding: 24px;
 }
 
 .unknown-widget span {
   font-weight: bold;
-  color: #c026d3;
+  color: #1e40af;
+}
+
+
+
+/* Météo CityForeCast */
+
+.forecast-widget-container {
+  width: 100%;
+  max-width: 400px;
+  background-color: #ffffff;
+  color: #000000;
+  border-radius: 12px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  padding: 24px;
+  border: 1px solid #e5e5e5;
+}
+
+.forecast-title {
+  font-size: 24px;
+  font-weight: bold;
+  color: #1e40af;
+  margin-bottom: 16px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.forecast-error {
+  color: #cc0000;
+  background-color: #ffeaea;
+  padding: 8px;
+  border-radius: 4px;
+  margin-bottom: 12px;
+  border: 1px solid #cc0000;
+  font-weight: 500;
+}
+
+.forecast-loading {
+  color: #8a6d3b;
+  margin-bottom: 12px;
+}
+
+.forecast-list-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 12px; 
+}
+
+.forecast-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #f9f9f9;
+  padding: 12px; 
+  border-radius: 8px;
+  font-size: 16px;
+  border: 1px solid #eeeeee;
+}
+
+.forecast-date {
+  font-weight: 500;
+  color: #555555;
+  flex: 1;
+}
+
+.forecast-temp {
+  font-weight: bold;
+  color: #333333;
+  flex: 0 0 auto;
+  width: 60px; 
+  text-align: right;
+}
+
+.forecast-condition {
+  text-transform: capitalize;
+  color: #777777;
+  flex: 1.5; 
+  text-align: right;
+}
+
+
+/* Subreddit */
+
+.reddit-widget-container {
+  width: 100%;
+  max-width: 400px;
+  background-color: #ffffff;
+  color: #333333;
+  border-radius: 12px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  padding: 24px;
+  border: 1px solid #e5e5e5;
+}
+
+.reddit-title {
+  font-size: 24px;
+  font-weight: bold;
+  color: #1e40af; 
+  margin-bottom: 16px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.reddit-error {
+  color: #cc0000;
+  background-color: #ffeaea;
+  padding: 8px;
+  border-radius: 4px;
+  margin-bottom: 12px;
+  border: 1px solid #cc0000;
+  font-weight: 500;
+}
+
+.reddit-loading {
+  color: #8a6d3b;
+  margin-bottom: 12px;
+}
+
+.reddit-post-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px; 
+}
+
+.reddit-post-item {
+  padding: 12px;
+  border-radius: 8px;
+  transition: background-color 0.2s;
+  background-color: #f9f9f9;
+  border: 1px solid #eeeeee;
+}
+
+.reddit-post-item:hover {
+  background-color: #f0f0f0;
+}
+
+.reddit-post-link {
+  text-decoration: none;
+  display: block;
+  color: inherit;
+}
+
+.reddit-post-title {
+  font-weight: 600;
+  color: #333333;
+  margin-bottom: 4px;
+  line-height: 1.3;
+}
+
+.reddit-post-meta {
+  color: #777777;
+  font-size: 14px;
+}
+
+
+
+
+/* Instance Widget Component */
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 50;
+}
+
+.modal-content {
+  background-color: #ffffff;
+  color: #333333;
+  border-radius: 12px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+  width: 100%;
+  max-width: 500px;
+  padding: 28px;
+  position: relative;
+}
+
+.modal-title {
+  font-size: 24px;
+  font-weight: bold;
+  color: #1e40af;
+  margin-bottom: 8px;
+}
+
+.modal-description {
+  color: #777777;
+  font-size: 14px;
+  margin-bottom: 24px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #eeeeee;
+}
+
+.form-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.form-label {
+  font-size: 14px;
+  font-weight: 500;
+  color: #555555;
+  margin-bottom: 4px;
+}
+
+.required-star {
+  color: #cc0000;
+}
+
+.form-input {
+  background-color: #ffffff;
+  border: 1px solid #cccccc;
+  color: #333333;
+  border-radius: 8px;
+  padding: 10px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  width: 100%;
+}
+
+.form-input:focus {
+  border-color: #1e40af;
+  box-shadow: 0 0 0 2px rgba(192, 38, 211, 0.2);
+  outline: none;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 24px;
+  padding-top: 12px;
+  border-top: 1px solid #eeeeee;
+}
+
+.modal-actions button{
+  padding: 10px 15px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.button-base {
+  padding: 10px 18px;
+  border-radius: 8px;
+  transition: background-color 0.2s, color 0.2s;
+  cursor: pointer;
+  border: none;
+  font-weight: 600;
+}
+
+.button-cancel {
+  background-color: #eeeeee;
+  color: #555555;
+}
+
+.button-cancel:hover {
+  background-color: #dddddd;
+}
+
+.button-submit {
+  background-color: #1e40af;
+  color: #ffffff;
+}
+
+.button-submit:hover {
+  background-color: #102c8a;
+}
+
+
+
+/* Crypto */
+
+.crypto-widget-container {
+    width: 100%;
+    max-width: 400px;
+    background-color: #ffffff;
+    color: #333333;
+    border-radius: 12px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    padding: 24px;
+    border: 1px solid #e5e5e5;
+    text-align: center;
+}
+
+.crypto-title {
+    font-size: 24px;
+    font-weight: bold;
+    color: #1e40af;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.crypto-error {
+    color: #cc0000;
+    background-color: #ffeaea;
+    padding: 10px;
+    border-radius: 4px;
+    margin-bottom: 16px;
+    border: 1px solid #cc0000;
+    font-weight: 500;
+}
+
+.crypto-price {
+    font-size: 36px;
+    font-weight: 600;
+    color: #10b981;
+    margin: 10px 0;
+}
+
+.crypto-loading {
+    color: #999999;
+    font-style: italic;
+    padding: 10px 0;
 }
