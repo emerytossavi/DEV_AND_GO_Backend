@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from "react";
+import '../../views/Style.css'
 
 const API_KEY = "95b6bd5a73eabdea974fcacf9b0e8593";
 
@@ -36,21 +37,21 @@ const CityForecast = ({ city, units = "metric", refresh_rate = 600000 }) => {
   }, [refresh_rate]);
 
   return (
-    <div className="w-full max-w-md text-white rounded-2xl shadow-lg p-6">
-      <h2 className="text-2xl font-bold mb-4 text-orange-400">
+    <div className="forecast-widget-container">
+      <h2 className="forecast-title">
         5-Day Forecast – {city}
       </h2>
 
-      {error && <p className="text-red-400">{error}</p>}
-      {loading && <p className="text-yellow-400">Loading forecast...</p>}
+      {error && <p className="forecast-error">{error}</p>}
+      {loading && <p className="forecast-loading">Loading forecast...</p>}
 
       {!loading && forecast && (
-        <div className="space-y-3">
+        <div className="forecast-list-wrapper">
           {forecast.list.slice(0, 5).map((f, i) => (
-            <div key={i} className="flex justify-between bg-[#1e1e2d] p-2 rounded">
-              <span>{new Date(f.dt_txt).toLocaleDateString()}</span>
-              <span>{Math.round(f.main.temp)}°C</span>
-              <span className="capitalize">{f.weather[0].description}</span>
+            <div key={i} className="forecast-item">
+              <span className="forecast-date">{new Date(f.dt_txt).toLocaleDateString()}</span>
+              <span className="forecast-temp">{Math.round(f.main.temp)}°C</span>
+              <span className="forecast-condition">{f.weather[0].description}</span>
             </div>
           ))}
         </div>

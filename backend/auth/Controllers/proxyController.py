@@ -15,7 +15,7 @@ def proxy_reddit_data():
         reddit_url = f"https://www.reddit.com/r/{subreddit}/new.json?limit={limit}"
 
         headers = {
-            "User-Agent": "AreaDashboardClient/1.0 (by /u/votre_nom_utilisateur_reddit)"
+            "User-Agent": "AreaDashboardClient/1.0"
         }
         
         response = requests.get(reddit_url, headers=headers, timeout=10)

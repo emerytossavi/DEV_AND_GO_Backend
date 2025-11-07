@@ -44,19 +44,19 @@ const InteractiveReddit = ({ subreddit, limit = 5, refresh_rate = 600000 }) => {
   }, [refresh_rate]);
 
   return (
-    <div className="w-full max-w-md text-white rounded-2xl shadow-lg p-6">
-      <h2 className="text-2xl font-bold mb-4 text-orange-400">r/{subreddit} – Latest Posts</h2>
+    <div className="reddit-widget-container">
+      <h2 className="reddit-title">r/{subreddit} – Latest Posts</h2>
 
-      {error && <p className="text-red-400">{error}</p>}
-      {loading && <p className="text-yellow-400">Loading posts...</p>}
+      {error && <p className="reddit-error">{error}</p>}
+      {loading && <p className="reddit-loading">Loading posts...</p>}
 
       {!loading && posts.length > 0 && (
-        <ul className="space-y-2">
+        <ul className="reddit-post-list">
           {posts.map((post, idx) => (
-            <li key={idx} className="p-3 rounded-lg hover:bg-[#2a2a3b] transition">
-              <a href={`https://reddit.com${post.data.permalink}`} target="_blank" rel="noreferrer">
-                <p className="font-semibold text-orange-400">{post.data.title}</p>
-                <p className="text-gray-400 text-sm">
+            <li key={idx} className="reddit-post-item">
+              <a href={`https://reddit.com${post.data.permalink}`} target="_blank" rel="noreferrer" className="reddit-post-link">
+                <p className="reddit-post-title">{post.data.title}</p>
+                <p className="reddit-post-meta">
                   👍 {post.data.ups} • 💬 {post.data.num_comments}
                 </p>
               </a>
