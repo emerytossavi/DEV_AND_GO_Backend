@@ -9,7 +9,7 @@ const SidebarComponent = () => {
 
   useEffect(() => {
     axios
-      .get("api/services")
+      .get("http://127.0.0.1:5000/services")
       .then((res) => {
         setServices(res.data);
       })

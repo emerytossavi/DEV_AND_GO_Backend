@@ -37,12 +37,8 @@ export default function App() {
             <SidebarComponent />
             <div className="main-content">
                 <header className="header">
-                <h1 className="header-title">My Feeds({feeds.length})</h1>
+                <h1 className="header-title">My Widgets({feeds.length})</h1>
                 <div className="header-actions">
-                    <button className="main-new-feed-btn">
-                    <Plus className="w-4 h-4" />
-                    New Feed
-                    </button>
                     <button className="icon-button">
                     <RefreshCw className="w-5 h-5" />
                     </button>
