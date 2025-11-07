@@ -169,6 +169,7 @@ def dashboard():
     return render_template("dashboard.html")
 
 
+
 # REINITIALISER LE MOT DE PASSE
 @app.route("/reset/token", methods=["POST"])
 def reset_password_route():

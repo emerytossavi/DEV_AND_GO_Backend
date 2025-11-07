@@ -3,24 +3,48 @@ import axios from "axios";
 import { Home, Plus, ChevronDown, ChevronUp } from "lucide-react";
 import { Link } from "react-router-dom";
 
-const SidebarComponent = () => {
+const SERVICES_URL = "http://127.0.0.1:5000/services";
+
+// Le composant reçoit la fonction d'instanciation du parent
+const SidebarComponent = ({ onInstantiateWidget }) => {
   const [services, setServices] = useState([]);
   const [openService, setOpenService] = useState(null);
 
   useEffect(() => {
+    // Note: L'appel GET ne nécessite pas withCredentials: true
     axios
-      .get("http://127.0.0.1:5000/services")
+      .get(SERVICES_URL)
       .then((res) => {
         setServices(res.data);
       })
       .catch((err) => {
         console.error("Error fetching services:", err);
+        // C'est ici que l'erreur CORS apparaît si le backend n'est pas configuré.
       });
   }, []);
 
   const toggleService = (id) => {
     setOpenService(openService === id ? null : id);
   };
+  
+  // NOUVELLE FONCTION pour gérer le clic du bouton '+'
+  const handleAddWidget = (service, widget) => {
+    // Pour l'exemple, nous passons une configuration vide.
+    // Dans un cas réel, vous vérifieriez si 'widget.params' est vide ou non.
+    console.log('Add widget : ', widget, 'du service :', service)
+    const config = {}; 
+
+    if (onInstantiateWidget) {
+        // Appel de la fonction du parent pour lancer la requête POST vers le backend
+        onInstantiateWidget({
+            widget_id: widget.id,
+            serviceName: service.display_name,
+            widgetName: widget.display_name || widget.name,
+            config: config,
+        });
+    }
+  };
+
 
   return (
     <div className="sidebar w-64 bg-[#0b0014] text-gray-200 h-screen flex flex-col p-4">
@@ -74,7 +98,8 @@ const SidebarComponent = () => {
                     <span>{widget.display_name || widget.name}</span>
                     <button
                       className="p-1 hover:text-fuchsia-400 transition"
-                      onClick={() => console.log("Add widget:", widget.name)}
+                      // UTILISE MAINTENANT handleAddWidget AU LIEU DE console.log
+                      onClick={() => handleAddWidget(service, widget)}
                     >
                       <Plus className="w-4 h-4" />
                     </button>
