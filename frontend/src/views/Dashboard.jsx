@@ -10,6 +10,7 @@ import WidgetActions from "../components/WidgetActions";
 
 import '../views/Style.css';
 
+axios.defaults.withCredentials = true;
 
 const WIDGET_COMPONENTS = {
  subreddit_latest: SubredditLatest,
