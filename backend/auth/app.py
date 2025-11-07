@@ -13,6 +13,7 @@ from dotenv import load_dotenv
 from authlib.integrations.flask_client import OAuth
 import Config.db as db
 from Controllers.usersController import *
+# from flask_cors import CORS
 
 
 # Inclusion des instances Blueprint des controllers
@@ -25,6 +26,7 @@ load_dotenv()
 
 app = Flask(__name__)
 # app = Flask(__name__, static_folder='../../frontend/dist', static_url_path='/')
+# CORS(app)
 db.init_app(app)
 
 # Appel des routess depuis le controller via Blueprint
