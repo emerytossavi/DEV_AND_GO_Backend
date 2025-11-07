@@ -5,6 +5,7 @@ from werkzeug.security import generate_password_hash, check_password_hash
 from Models.model import Model
 from Utils.Mailer import send_verification_email
 from dotenv import load_dotenv
+from Models.widgetParam import WidgetParam
 
 load_dotenv()
 
@@ -18,21 +19,36 @@ from Models.widget import Widget
 
 service_bp = Blueprint("service", __name__)
 
-# Get all services
+# Get all services    
 @service_bp.route("/services", methods=["GET"])
 def get_services():
-    # return jsonify({"test" : 1})
     try:
         all_services = Service().all()
         results = []
 
+        # join widgets to each services
         for service in all_services:
             widgets = Widget().where("service_id", "=", service["id"]).get()
+            widget_list = []
+
+            # join widgets with params
+            for widget in widgets:
+                params = WidgetParam().where("widget_id", "=", widget["id"]).get()
+
+                widget_data = dict(widget)
+                widget_data["params"] = [
+                    {
+                        "name": p["param_name"],
+                        "type": p["param_type"],
+                        "is_required": bool(p["is_required"])
+                    }
+                    for p in params
+                ]
+
+                widget_list.append(widget_data)
 
             service_data = dict(service)
-            # join widgets to each services
-            service_data["widgets"] = widgets
-
+            service_data["widgets"] = widget_list
             results.append(service_data)
 
         return jsonify(results), 200

@@ -101,7 +101,7 @@ CREATE TABLE IF NOT EXISTS dashboard_widgets (
 );
 
 
-CREATE TABLE IF NOT admin_settings (
+CREATE TABLE IF NOT EXISTS admin_settings (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
   key TEXT UNIQUE NOT NULL,
   value JSON
@@ -115,24 +115,32 @@ VALUES
 ('reddit', 'Reddit', 'Fetches posts and discussions from public Reddit communities', 0, 'https://www.reddit.com', CURRENT_TIMESTAMP),
 ('youtube', 'YouTube', 'Displays private and public YouTube data using OAuth2', 1, 'https://www.googleapis.com/youtube/v3', CURRENT_TIMESTAMP),
 ('linkedin', 'LinkedIn', 'Shows profile and company data through OAuth2', 1, 'https://api.linkedin.com/v2', CURRENT_TIMESTAMP),
-('crypto', 'Crypto', "Displays crypto's evolution", 0, 'https://data-api.coindesk.com/index/cc/v1/latest/tick', CURRENT_TIMESTAMP);
-('search', 'Google Search', "Google Search", 0, 'const url = `https://www.googleapis.com/customsearch/v1', CURRENT_TIMESTAMP);
+('crypto', 'Crypto', "Displays crypto's evolution", 0, 'https://data-api.coindesk.com/index/cc/v1/latest/tick', CURRENT_TIMESTAMP),
+('search', 'Google Search', "Google Search", 0, 'https://www.googleapis.com/customsearch/v1', CURRENT_TIMESTAMP);
 
 -- For widgets
 INSERT INTO widgets (service_id, name, display_name, description, refresh_default, created_at)
 VALUES
 (1, 'city_temperature', 'City Temperature', 'Displays the current temperature of a given city', 600, CURRENT_TIMESTAMP),
 (1, 'city_forecast', 'City Forecast', 'Shows a 5-day weather forecast for a given city', 600, CURRENT_TIMESTAMP),
+
 (2, 'subreddit_latest', 'Subreddit Latest Posts', 'Lists the most recent posts from a subreddit', 600, CURRENT_TIMESTAMP),
 (2, 'subreddit_top', 'Subreddit Top Posts', 'Lists top-rated posts from a subreddit', 600, CURRENT_TIMESTAMP),
+
 (3, 'channel_info', 'Channel Info', 'Displays statistics and info for a YouTube channel', 600, CURRENT_TIMESTAMP),
 (3, 'video_comments', 'Video Comments', 'Shows the latest comments from a specific YouTube video', 600, CURRENT_TIMESTAMP),
+
 (4, 'profile_summary', 'Profile Summary', 'Displays user profile details (headline, name, location)', 600, CURRENT_TIMESTAMP),
 (4, 'company_updates', 'Company Updates', 'Displays recent posts from a specific LinkedIn company page', 600, CURRENT_TIMESTAMP),
-(5, 'local_time', 'Local Time', 'Displays the current time for a selected timezone', 600, CURRENT_TIMESTAMP),
-(5, 'countdown', 'Countdown Timer', 'Displays a countdown timer to a target date/time', 600, CURRENT_TIMESTAMP);
 
--- widgets parameters
+(5, 'crypto_latest', 'Crypto Latest Price', 'Displays the latest price of a specific cryptocurrency', 600, CURRENT_TIMESTAMP),
+(5, 'crypto_comparison', 'Crypto Comparison', 'Compares prices between two cryptocurrencies', 600, CURRENT_TIMESTAMP),
+(5, 'crypto_history', 'Crypto Historical Data', 'Displays historical OHLCV data for a crypto', 600, CURRENT_TIMESTAMP),
+
+(6, 'search_results', 'Search Results', 'Displays Google search results for a given keyword', 600, CURRENT_TIMESTAMP);
+
+
+-- For widgets parameters
 INSERT INTO widget_params (widget_id, param_name, param_type, is_required)
 VALUES
 (1, 'city', 'string', 1),
@@ -152,6 +160,16 @@ VALUES
 
 (7, 'company_id', 'string', 1),
 
-(8, 'timezone', 'string', 1),
-(9, 'target', 'string', 1);
+(9, 'market', 'string', 1),
+(9, 'symbol', 'string', 1),
 
+(10, 'market', 'string', 1),
+(10, 'symbol1', 'string', 1),
+(10, 'symbol2', 'string', 1),
+
+(11, 'market', 'string', 1),
+(11, 'symbol', 'string', 1),
+(11, 'start', 'string', 1),
+(11, 'end', 'string', 1),
+
+(12, 'query', 'string', 1);

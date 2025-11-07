@@ -1,29 +1,39 @@
-from flask import Flask, render_template, request, jsonify, session, url_for, redirect
+from flask import (
+    Flask,
+    render_template,
+    request,
+    jsonify,
+    session,
+    url_for,
+    redirect,
+    send_from_directory,
+)
 import os
 from dotenv import load_dotenv
 from authlib.integrations.flask_client import OAuth
 import Config.db as db
-from Controllers.usersController import (
-    register_user,
-    login_user,
-    verify_email_controller,
-    register_oauth_user,
-)
+from Controllers.usersController import *
+from flask_cors import CORS
+
 
 # Inclusion des instances Blueprint des controllers
 from Controllers.dashboardController import dashboard_bp
 from Controllers.servicesController import service_bp
 from Controllers.widgetsController import widget_bp
+from Controllers.aboutController import about_bp
 
 load_dotenv()
 
 app = Flask(__name__)
+# app = Flask(__name__, static_folder='../../frontend/dist', static_url_path='/')
+CORS(app)
 db.init_app(app)
 
 # Appel des routess depuis le controller via Blueprint
 app.register_blueprint(dashboard_bp)
 app.register_blueprint(service_bp)
 app.register_blueprint(widget_bp)
+app.register_blueprint(about_bp)
 
 # Configuration via .env
 app.config.from_mapping(
@@ -47,6 +57,7 @@ google = oauth.register(
     client_kwargs={"scope": "openid email profile"},
 )
 
+
 # Routes
 @app.route("/")
 def home():
@@ -56,16 +67,19 @@ def home():
         return jsonify({"error": "Erreur lors du chargement de la home page"}), 500
 
 
-@app.route("/register", methods=["GET", "POST"])
+@app.route("/api/register", methods=["GET", "POST"])
 def register():
     try:
-        if request.method == "GET":
-            return render_template("register.html"), 200
-        result = register_user(db)
-        if isinstance(result, dict) and "errors" in result:
-            return jsonify({"errors": result["errors"]}), 400
-        return jsonify({"message": "Inscription réussie", "user": result}), 201
-    except Exception:
+        # if request.method == "GET":
+        # return render_template("register.html"), 200
+        # return send_from_directory(app.static_folder, "index.html"), 200
+        if request.method == "POST":
+            result = register_user(db)
+            if isinstance(result, dict) and "errors" in result:
+                return jsonify({"errors": result["errors"]}), 400
+            return jsonify({"message": "Inscription réussie", "user": result}), 201
+    except Exception as e:
+        print("Erreur backend :", str(e))
         return jsonify({"error": "Erreur lors de l'inscription"}), 500
 
 
@@ -122,7 +136,12 @@ def authorized_google():
         user_info = token.get("userinfo")
 
         if not user_info:
-            return jsonify({"error": "Impossible de récupérer les informations utilisateur"}), 400
+            return (
+                jsonify(
+                    {"error": "Impossible de récupérer les informations utilisateur"}
+                ),
+                400,
+            )
 
         oauth_data = {
             "email": user_info["email"],
@@ -148,6 +167,13 @@ def authorized_google():
 @app.route("/dashboard")
 def dashboard():
     return render_template("dashboard.html")
+
+
+
+# REINITIALISER LE MOT DE PASSE
+@app.route("/reset/token", methods=["POST"])
+def reset_password_route():
+    return reset_password(db)
 
 
 # Lancement de l'application
