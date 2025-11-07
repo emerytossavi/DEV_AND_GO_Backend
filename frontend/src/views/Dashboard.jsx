@@ -23,7 +23,7 @@ const Dashboard = () => {
  const [widgets, setWidgets] = useState([]);
  const [loading, setLoading] = useState(true);
  const [refreshKey, setRefreshKey] = useState(0);
- const user = sessionStorage.getItem("user");
+ const user = JSON.parse(sessionStorage.getItem("user"));;
  const userId = user.id;
  const [deleteError, setDeleteError] = useState(null);
 
