@@ -21,18 +21,14 @@ function App() {
       <Route
         path="/login"
         element={
-          <FreeRoute>
-            <Login />
-          </FreeRoute>
+          <Login />
         }
       />
 
       <Route
         path="/register"
         element={
-          <FreeRoute>
-            <Register />
-          </FreeRoute>
+          <Register />
       }
       />
 
