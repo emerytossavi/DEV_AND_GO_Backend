@@ -1,4 +1,4 @@
-from flask import Blueprint, request, jsonify
+from flask import Blueprint, request, jsonify, session
 from Models.widget import Widget
 from Models.widgetParam import WidgetParam
 from Models.dashboardWidget import DashboardWidget
@@ -69,7 +69,7 @@ def create_user_widget():
 @widget_bp.route("/dashboard/widgets/<int:id>", methods=["PUT"])
 @login_required
 def update_user_widget(id):
-    user_id = session.get("user_id")
+    user_id = session.get("userId")
     data = request.get_json()
 
     widget = DashboardWidget().find(id)
@@ -77,7 +77,7 @@ def update_user_widget(id):
         return jsonify({"error": "Widget not found"}), 404
 
     # Vérifie que le widget appartient bien à l'utilisateur connecté
-    if widget["user_id"] != user_id:
+    if widget["userId"] != user_id:
         return jsonify({"error": "Unauthorized"}), 403
 
     update_data = {}
@@ -95,9 +95,10 @@ def update_user_widget(id):
 @widget_bp.route("/dashboard/widgets/<int:id>", methods=["DELETE"])
 @login_required
 def delete_user_widget(id):
-    user_id = session.get("user_id")
+    user_id = session.get("userId")
 
     widget = DashboardWidget().find(id)
+    print(widget['user_id'])
     if not widget:
         return jsonify({"error": "Widget not found"}), 404
 
