@@ -41,9 +41,9 @@ const Dashboard = () => {
     );
 
   return (
-    <div className="flex min-h-screen bg-[#0b0014] text-white">
+    <div className="flex min-h-screen bg-[#fefefe] text-white">
       <SidebarComponent />
-      <div className="flex-1 p-6 overflow-y-auto">
+      <div className="pl-[20rem] flex-1 p-6 overflow-y-auto">
         <h1 className="text-3xl font-bold text-orange-400 mb-6">
           Dashboard
         </h1>
