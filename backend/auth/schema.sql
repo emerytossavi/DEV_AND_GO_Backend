@@ -135,7 +135,8 @@ VALUES
 (4, 'crypto_comparison', 'Crypto Comparison', 'Compares prices between two cryptocurrencies', 600, CURRENT_TIMESTAMP),
 (4, 'crypto_history', 'Crypto Historical Data', 'Displays historical OHLCV data for a crypto', 600, CURRENT_TIMESTAMP),
 
-(5, 'search_results', 'Search Results', 'Displays Google search results for a given keyword', 600, CURRENT_TIMESTAMP);
+(5, 'search_results', 'Search Results', 'Displays Google search results for a given keyword', 600, CURRENT_TIMESTAMP),
+(6, 'instagram', 'Instagram', 'Displays followers of the selected account', 600, CURRENT_TIMESTAMP);
 
 
 -- For widgets parameters
@@ -154,18 +155,16 @@ VALUES
 (6, 'video_id', 'string', 1),
 (6, 'limit', 'integer', 0),
 
-(7, 'company_id', 'string', 1),
+-- (7, 'company_id', 'string', 1),
+
+(7, 'market', 'string', 1),
+(7, 'instruments', 'string', 1),
+
+(8, 'market', 'string', 1),
+(8, 'symbol1', 'string', 1),
+(8, 'symbol2', 'string', 1),
 
 (9, 'market', 'string', 1),
-(9, 'instruments', 'string', 1),
-
-(10, 'market', 'string', 1),
-(10, 'symbol1', 'string', 1),
-(10, 'symbol2', 'string', 1),
-
-(11, 'market', 'string', 1),
-(11, 'symbol', 'string', 1),
-(11, 'start', 'string', 1),
-(11, 'end', 'string', 1),
-
-(12, 'query', 'string', 1);
+(9, 'symbol', 'string', 1),
+(9, 'start', 'string', 1),
+(9, 'end', 'string', 1);

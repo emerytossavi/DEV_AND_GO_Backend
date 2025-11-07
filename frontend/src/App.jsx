@@ -4,13 +4,15 @@ import Login from './views/login';
 import Register from './views/register';
 import Home from './views/Home';
 import Dashboard from './views/Dashboard';
+import Profile from './views/Profile';
 import GoogleSearch from './widgets/GoogleSearch/GoogleSearch';
 import FollowersInstagram from './widgets/FollowersInstagram/FollowersInstagram';
 import InteractiveWeather from './widgets/Météo/Météo';
 import EmailVerification from './views/emails/EmailVerification';
 import ForgotPassword from './views/forgotPassword';
 import ResetPassword from './views/emails/ResetPassword';
-
+import ProtectedRoute from './components/ProtectedRoute';
+import FreeRoute from './components/FreeRoute';
 
 function App() {
   return (
@@ -18,12 +20,16 @@ function App() {
 
       <Route
         path="/login"
-        element={<Login />}
+        element={
+          <Login />
+        }
       />
 
       <Route
         path="/register"
-        element={<Register />}
+        element={
+          <Register />
+      }
       />
 
       <Route
@@ -33,7 +39,16 @@ function App() {
 
       <Route
         path="/dashboard"
-        element={<Dashboard />}
+        element={
+          <ProtectedRoute>
+            <Dashboard />
+          </ProtectedRoute>
+        }
+      />
+
+      <Route
+        path="/profile"
+        element={<Profile />}
       />
 
       <Route
@@ -68,9 +83,11 @@ function App() {
 
       <Route
         path="*"
-        element={<div>404 - Page non trouvée</div>}
+        element={<div>404 - Page not found</div>}
       />
+
     </Routes>
+
   );
 }
 

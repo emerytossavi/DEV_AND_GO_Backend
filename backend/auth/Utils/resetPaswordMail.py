@@ -6,11 +6,12 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
-
 def send_reset_password(to_email, token):
-    smtp_server = os.getenv("MAIL_SERVER", "localhost")
-    smtp_port = int(os.getenv("MAIL_PORT", 1025))
+    smtp_server = os.getenv("MAIL_SERVER", "smtp.gmail.com")
+    smtp_port = int(os.getenv("MAIL_PORT", 587))
     from_email = os.getenv("MAIL_FROM", "noreply@localhost")
+    username = os.getenv("MAIL_USERNAME")
+    password = os.getenv("MAIL_PASSWORD")
 
     subject = "Réinitialisation de votre mot de passe"
     reset_link = f"http://localhost:5000/reset/{token}"
@@ -33,12 +34,15 @@ def send_reset_password(to_email, token):
     msg = MIMEMultipart("alternative")
     msg["From"] = from_email
     msg["To"] = to_email
-    msg["Subject"] = subject
+    msg["Subject"] = subject 
     msg.attach(MIMEText(html_body, "html"))
 
     try:
         with smtplib.SMTP(smtp_server, smtp_port) as server:
+            server.set_debuglevel(1)      
+            server.starttls()              
+            server.login(username, password)
             server.sendmail(from_email, to_email, msg.as_string())
-        print(f" Email envoyé à {to_email}")
+        print(f"Email envoyé à {to_email}")
     except Exception as e:
-        print(f" Erreur lors de l'envoi de l'email : {e}")
+        print(f"Erreur lors de l'envoi de l'email : {e}")

@@ -33,7 +33,8 @@ const SidebarComponent = ({ onWidgetSaved }) => {
   };
 
   const handleSaveWidget = (data) => {
-    const user_id = 1;
+    const user = JSON.parse(sessionStorage.getItem("user"));;
+    const user_id = user.id;
 
     const form = {
       user_id,
