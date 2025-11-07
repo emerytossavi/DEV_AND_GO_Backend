@@ -215,6 +215,7 @@ def register_oauth_user(db_module, data):
         },
     }
 
+
 # REINITIALISER LE MOTT DE PASSE
 def request_password_reset(db_module):
     email = request.form["email"]
@@ -228,16 +229,20 @@ def request_password_reset(db_module):
     expires_at = datetime.utcnow() + timedelta(hours=1)
 
     token_model = Model(db_module, "tokens")
-    token_model.create({
-        "user_id": user["id"],
-        "token": token,
-        "type": "password_reset",
-        "expires_at": expires_at,
-    })
+    token_model.create(
+        {
+            "user_id": user["id"],
+            "token": token,
+            "type": "password_reset",
+            "expires_at": expires_at,
+        }
+    )
 
     send_reset_password(email, token)
 
-    return {"message": "Un lien de réinitialisation du mot de passe a été envoyé à votre adresse email."}
+    return {
+        "message": "Un lien de réinitialisation du mot de passe a été envoyé à votre adresse email."
+    }
 
 
 def reset_password(db_module):
@@ -248,11 +253,15 @@ def reset_password(db_module):
     if new_password != confirm_password:
         return {"error": "Les mots de passe ne correspondent pas."}
 
-    errors = validate_user_input("dev", "dev@example.com", new_password)
+    errors = validate_user_input("testtest", "test.test@example.com", new_password)
     if errors:
         return {"errors": errors}
 
     hashed_password = generate_password_hash(new_password)
     user_model = Model(db_module, "users")
-    return user_model.reset_password(token, hashed_password)
+    result = user_model.reset_password(token, hashed_password)
 
+    if isinstance(result, dict):
+        return result
+    else:
+        return {"error": "Erreur inconnue lors de la réinitialisation."}

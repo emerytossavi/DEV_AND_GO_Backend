@@ -110,14 +110,10 @@ def verify_email(token):
     try:
         result = verify_email_controller(db, token)
         if "error" in result:
-            return render_template(
-                "email_verification_result.html", message=result["error"], success=False
-            )
-        return redirect("/login")
+            return redirect(f"http://localhost:5173/email-verification?success=false&message={result['error']}")
+        return redirect("http://localhost:5173/email-verification?success=true")
     except Exception as e:
-        return render_template(
-            "email_verification_result.html", message=str(e), success=False
-        )
+        return redirect(f"http://localhost:5173/email-verification?success=false&message={str(e)}")
 
 
 # Google OAuth Routes
@@ -170,9 +166,18 @@ def dashboard():
 
 
 # REINITIALISER LE MOT DE PASSE 
-@app.route("/reset/token", methods=["POST"])
+@app.route("/api/reset/token", methods=["POST"])
 def reset_password_route():
     return reset_password(db)
+
+@app.route("/api/reset-password-request", methods=["POST"])
+def reset_password_request():
+    return request_password_reset(db)
+
+@app.route("/reset/<token>", methods=["GET"])
+def show_reset_form(token):
+    return redirect(f"http://localhost:5173/reset-password?token={token}")
+
 
 
 # Lancement de l'application 
