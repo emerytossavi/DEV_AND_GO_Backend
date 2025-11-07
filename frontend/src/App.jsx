@@ -6,6 +6,7 @@ import Home from './views/Home';
 import Dashboard from './views/Dashboard';
 import GoogleSearch from './widgets/GoogleSearch/GoogleSearch';
 import FollowersInstagram from './widgets/FollowersInstagram/FollowersInstagram';
+import InteractiveWeather from './widgets/Météo/Météo';
 
 
 function App() {
@@ -40,6 +41,11 @@ function App() {
       <Route 
         path="/FollowersInstagram" 
         element={<FollowersInstagram />} 
+      />
+
+      <Route 
+        path="/Météo" 
+        element={<InteractiveWeather />} 
       />
 
       <Route 
