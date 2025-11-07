@@ -11,6 +11,8 @@ import InteractiveWeather from './widgets/Météo/Météo';
 import EmailVerification from './views/emails/EmailVerification';
 import ForgotPassword from './views/forgotPassword';
 import ResetPassword from './views/emails/ResetPassword';
+import ProtectedRoute from './components/ProtectedRoute';
+import FreeRoute from './components/FreeRoute';
 
 function App() {
   return (
@@ -18,12 +20,20 @@ function App() {
 
       <Route
         path="/login"
-        element={<Login />}
+        element={
+          <FreeRoute>
+            <Login />
+          </FreeRoute>
+        }
       />
 
       <Route
         path="/register"
-        element={<Register />}
+        element={
+          <FreeRoute>
+            <Register />
+          </FreeRoute>
+      }
       />
 
       <Route
@@ -33,7 +43,11 @@ function App() {
 
       <Route
         path="/dashboard"
-        element={<Dashboard />}
+        element={
+          <ProtectedRoute>
+            <Dashboard />
+          </ProtectedRoute>
+        }
       />
 
       <Route
@@ -73,7 +87,7 @@ function App() {
 
       <Route
         path="*"
-        element={<div>404 - Page non trouvée</div>}
+        element={<div>404 - Page not found</div>}
       />
 
     </Routes>
