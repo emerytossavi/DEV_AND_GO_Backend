@@ -73,7 +73,6 @@ export class GoogleSearch extends PureComponent {
 
     return (
       <div className="flex_container">
-        <SidebarComponent/>
         <div className='main'>
           <div className="main_card">
             <h1 className="main_title">Outil de Recherche Web</h1>

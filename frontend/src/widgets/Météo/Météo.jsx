@@ -2,11 +2,10 @@ import React, { useState, useEffect } from "react";
 
 const API_KEY = "95b6bd5a73eabdea974fcacf9b0e8593";
 
-const InteractiveWeather = ({ city, refresh_rate = 600000 }) => {
+const InteractiveWeather = ({ city, refresh_rate = 60000 }) => {
   const [weatherData, setWeatherData] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
-  const [refreshTrigger, setRefreshTrigger] = useState(0);
 
   const fetchWeather = async () => {
     if (!city) return;
@@ -34,22 +33,24 @@ const InteractiveWeather = ({ city, refresh_rate = 600000 }) => {
     }
   };
 
+  
   useEffect(() => {
     fetchWeather();
-  }, [city, refreshTrigger]);
-
-  useEffect(() => {
     if (refresh_rate > 0) {
       const interval = setInterval(() => {
-        setRefreshTrigger((t) => t + 1);
+        fetchWeather();
       }, refresh_rate);
 
       return () => clearInterval(interval);
     }
   }, [refresh_rate]);
 
+
   return (
-    <div className="weather-widget-container">
+  //   throw new Error(`City not found: ${city}.`);
+  //  throw new Error(`HTTP Error ${response.status}`);
+  <div className="weather-widget-container">
+    <button onClick={fetchWeather}>Refresh Now</button>
       <h2 className="weather-title">
         Weather – {city ? city.charAt(0).toUpperCase() + city.slice(1) : "Unknown"}
       </h2>

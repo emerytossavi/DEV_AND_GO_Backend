@@ -33,8 +33,8 @@ const InstanceWidgetComponent = ({ widget, onClose, onSave }) => {
 
     onSave({
       widget_id: widget.id,
-      refresh_rate: formData.refresh_rate,
-      params,
+      refresh_rate: formData.refresh_rate * 1000,
+      params: Object.keys(params).length ? params : { none: "none" },
     });
   };
 

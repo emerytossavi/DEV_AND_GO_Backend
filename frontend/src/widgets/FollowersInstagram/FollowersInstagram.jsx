@@ -160,8 +160,6 @@ export class FollowersInstagram extends PureComponent {
 
         return (
             <div className="app-layout-container">
-                
-                <SidebarComponent/>
                 <div className="content-wrapper">
                     <div className="main-card">
                         

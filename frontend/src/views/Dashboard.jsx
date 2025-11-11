@@ -2,11 +2,17 @@ import React, { useEffect, useState } from "react";
 import SidebarComponent from "./SidebarComponent";
 import axios from "axios";
 
+import InstanceWidgetComponentModify from '../components/InstanceWidgetComponentModify'
+
 import InteractiveWeather from './../widgets/Météo/Météo';
 import SubredditLatest from './../widgets/Reddit/SubredditLatest';
+import SubredditTop from './../widgets/Reddit/SubredditTop';
 import CryptoLatest from './../widgets/Crypto/CryptoLatest';
+import CryptoComparison from './../widgets/Crypto/CryptoComparison';
 import CityForecast from './../widgets/Météo/CityForecast';
 import WidgetActions from "../components/WidgetActions";
+import InstagramFollowersWidget from './../widgets/FollowersInstagram/FollowersInstagram';
+import GoogleSearch from './../widgets/GoogleSearch/GoogleSearch'
 
 import '../views/Style.css';
 
@@ -14,9 +20,14 @@ axios.defaults.withCredentials = true;
 
 const WIDGET_COMPONENTS = {
  subreddit_latest: SubredditLatest,
+ subreddit_top: SubredditTop,
  city_temperature: InteractiveWeather,
+
  crypto_latest: CryptoLatest,
+ crypto_comparison: CryptoComparison,
  city_forecast: CityForecast,
+ instagram: InstagramFollowersWidget,
+ search_results: GoogleSearch
 };
 
 const Dashboard = () => {
@@ -68,6 +79,7 @@ const handleDeleteWidget = async (widgetId) => {
 
 const handleEditWidget = (widget) => {
   console.log(`Edit requested for widget:`, widget);
+  InstanceWidgetComponentModify(widget)
  };
 
 
@@ -137,7 +149,7 @@ const handleEditWidget = (widget) => {
         querySubreddit: widget.config.subreddit,
         limit: widget.config.limit,
         finalUrl: widget.final_url,
-        refreshRate: widget.refresh_rate,
+        refresh_rate: widget.refresh_rate,
        };
 
        return (
